@@ -255,6 +255,28 @@ body.has-float{padding-bottom:96px}
 .paynum__t{font-size:13px;color:var(--ink-2);margin:2px 0 6px}
 .rc__box .rc__row{margin-top:10px}
 .rc__auto{font-size:12.5px;color:#245C51;background:#EAF4F1;border:1px solid #CFE5DE;border-radius:10px;padding:8px 12px;margin-top:10px;line-height:1.7}
+.statusbar{display:flex;align-items:flex-start;gap:12px;background:#FFF6E3;border:1px solid #F0D9A6;border-radius:14px;padding:14px 16px;margin:14px 0 4px;text-align:start}
+.statusbar__dot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:#D79A22;margin-top:6px}
+.ok__row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.ok__row .btn{flex:1 1 auto;justify-content:center;text-align:center}
+.statusbar b{display:block;font-size:15px;color:#7A4E06}
+.statusbar span{display:block;font-size:13px;color:#7A4E06;opacity:.9;line-height:1.7;margin-top:2px}
+.track__form{display:grid;gap:12px;margin-top:18px}
+.track__card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}
+.track__head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--ink-2)}
+.track__head b{direction:ltr;font-variant-numeric:tabular-nums;color:var(--ink);font-size:16px}
+.track__status{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:19px;font-weight:800;color:var(--ink)}
+.track__status i{width:12px;height:12px;border-radius:50%;background:#2E6B5E;display:inline-block}
+.track__status.is-wait i{background:#D79A22}
+.track__status.is-done i{background:#2E6B5E}
+.track__status.is-bad i{background:#9E2F22}
+.track__steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.track__steps li{display:flex;gap:10px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.track__steps li b{color:var(--ink)}
+.track__steps li::before{content:'';flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--line);margin-top:8px}
+.track__steps li.on::before{background:#2E6B5E}
+.track__items{list-style:none;padding:0;margin:14px 0 0;font-size:13.5px;line-height:2;color:var(--ink)}
+.track__items li{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:8px}
 /* ---------- cart ---------- */
 .cartlink{position:relative;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
 .cartlink:hover{background:var(--sand)}
@@ -406,6 +428,17 @@ body.has-float{padding-bottom:96px}
             <h3>تم استلام طلبك</h3>
             <p class="muted" style="font-size:13.5px">احتفظ برقم الطلب ده</p>
             <p class="ok__no" id="ordNo"></p>
+            <div class="statusbar" id="ordStatus">
+              <span class="statusbar__dot"></span>
+              <div>
+                <b id="ordStatusLabel">بانتظار التحويل</b>
+                <span id="ordStatusNote">الطلب وصلنا وسجلناه. هنبعتلك المبلغ النهائي والشحن على واتساب على الرقم اللي كتبته، وبعد التحويل بيبدأ التنفيذ.</span>
+              </div>
+            </div>
+            <div class="ok__row">
+              <a class="btn btn--ghost" id="okWa" href="https://wa.me/201006732300" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+              <a class="btn btn--ghost" id="okTrack" href="track.html">تابع حالة الطلب</a>
+            </div>
             <div class="ok__box" id="payBox">
               <h4>الدفع</h4>
               <p style="margin-bottom:8px">حوّل على الرقم ده:</p>
@@ -417,9 +450,10 @@ body.has-float{padding-bottom:96px}
             <div class="ok__box">
               <h4>الخطوات الجاية</h4>
               <ol>
-                <li>هنكلمك على الرقم اللي كتبته نأكد السعر والشحن.</li>
-                <li>بعد التأكيد بنطلب صور الأطفال لو عايز كرتون أو صورة حقيقية.</li>
-                <li>نبعتلك التصميم قبل الطباعة، وبعد موافقتك نطبع ونشحن.</li>
+                <li>هنبعتلك المبلغ النهائي والشحن على واتساب على الرقم اللي كتبته.</li>
+                <li>تحوّل على 01006732300 (إنستاباي أو فودافون كاش)، وبعدها ارفع صورة التحويل من هنا أو ابعتها واتساب.</li>
+                <li>أول ما نتأكد التحويل بنبدأ التصميم، وبنبعتلك التصميم قبل الطباعة.</li>
+                <li>بعد موافقتك نطبع ونشحن، وتقدر تتابع حالة الطلب في أي وقت من «متابعة الطلب».</li>
               </ol>
             </div>
             <p style="margin-top:16px"><a class="btn btn--ghost" href="index.html#products">رجوع للمنتجات</a></p>
@@ -563,6 +597,10 @@ body.has-float{padding-bottom:96px}
         cw.hidden=true; okBox.hidden=false;
         document.getElementById('ordNo').textContent=j.order;
         rcOrder=j.order; rcWaLink();
+        var owa=document.getElementById('okWa');
+        if(owa) owa.href='https://wa.me/201006732300?text='+encodeURIComponent('مرحبًا عالم الأطفال، بخصوص الطلب رقم '+j.order+' — عايز أعرف المبلغ النهائي والشحن وأحوّل.');
+        var otr=document.getElementById('okTrack');
+        if(otr) otr.href='track.html?order='+encodeURIComponent(j.order);
         var cash=(d.pay==='كاش عند الاستلام');
         if(!cash && rcBox){
           var pb=document.getElementById('payBox');
@@ -694,6 +732,7 @@ body.has-float{padding-bottom:96px}
         <ul>
           <li><a href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1." rel="noopener">("<svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor' aria-hidden='true' style='vertical-align:-2px'><path d='M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.6-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.7 2.5.3 1.2 1.1 2.4 2.4 3.6 1.7 1.6 3.4 2.2 4.6 2.2.9 0 1.6-.4 2-1 .2-.2.3-.5.2-.7l-.2-.6z'/></svg>",) واتساب: 01006732300</a></li>
           <li><a href="https://t.me/alam_alatfal_bot" target="_blank" rel="noopener">("<svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor' aria-hidden='true' style='vertical-align:-2px'><path d='M21.9 4.3l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.4 12.5 3 11.1c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.6.2 1.5 1.2z'/></svg>",) تليجرام: @alam_alatfal_bot</a></li>
+          <li><a href="track.html">متابعة الطلب</a></li>
           <li><a href="stories.html">حكاياتنا</a></li>
           <li><a href="index.html#faq">أسئلة شائعة</a></li>
         </ul>
@@ -714,7 +753,9 @@ body.has-float{padding-bottom:96px}
   function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
   function write(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} render(); }
   function count(c){ return (c||read()).reduce(function(s,i){ return s+(i.qty||1); },0); }
+  var NOFLOAT=/track\.html/.test(location.pathname);
   function floatBar(n){
+    if(NOFLOAT){ document.body.classList.remove('has-float'); var old=document.getElementById('floatBuy'); if(old) old.remove(); return; }
     var fb=document.getElementById('floatBuy');
     if(!fb){
       fb=document.createElement('a');
