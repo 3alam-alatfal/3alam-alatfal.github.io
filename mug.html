@@ -59,6 +59,51 @@ footer a{color:inherit}
  nav.menu{flex-wrap:nowrap;overflow-x:auto;gap:2px}
  nav.menu a{padding:6px 8px;font-size:13px;white-space:nowrap}
 }
+
+/* ===== فورم الطلب ===== */
+.ord{margin-top:8px}
+.ord .ord-card{background:#fff;border:2px solid #EADFCB;border-radius:18px;padding:20px 18px;box-shadow:0 6px 24px rgba(38,50,74,.06)}
+.ord h2{margin:0 0 6px;font-size:24px}
+.ord .ord-sub{margin:0 0 16px;color:#54617B;font-size:15px}
+.ord .field{display:block;margin-bottom:14px}
+.ord .field > span{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.ord input[type=text],.ord input[type=tel],.ord select,.ord textarea{
+ width:100%;padding:12px 14px;border:2px solid #EADFCB;border-radius:12px;background:#FFFDF7;
+ font-family:inherit;font-size:16px;color:#26324A;outline:none}
+.ord input:focus,.ord select:focus,.ord textarea:focus{border-color:#73a89a;background:#fff}
+.ord textarea{resize:vertical;min-height:74px}
+.ord .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.ord .row2{grid-template-columns:1fr}}
+.ord fieldset{border:0;padding:0;margin:0 0 14px}
+.ord legend{font-size:15px;font-weight:600;margin-bottom:6px;padding:0}
+.ord .pills{display:flex;gap:10px;flex-wrap:wrap}
+.ord .pill{display:flex;align-items:center;gap:8px;border:2px solid #EADFCB;border-radius:999px;
+ padding:9px 16px;background:#FFFDF7;cursor:pointer;font-size:15px}
+.ord .pill input{accent-color:#73a89a;width:18px;height:18px;margin:0}
+.ord .pill.on{border-color:#73a89a;background:#EFF7F4}
+.ord input.hp{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap;border:0!important;opacity:0}
+.ord .ord-btn{width:100%;padding:15px;border:0;border-radius:14px;background:#73a89a;color:#fff;
+ font-family:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(115,168,154,.35)}
+.ord .ord-btn:disabled{opacity:.65;cursor:default}
+.ord .ord-note{font-size:13.5px;color:#54617B;margin:10px 0 0;text-align:center}
+.ord .ord-err{background:#FDECEA;border:1px solid #F3B8AF;color:#8A2B1E;border-radius:12px;
+ padding:10px 14px;font-size:14.5px;margin:12px 0 0}
+.ord .ord-err a{font-weight:700;text-decoration:underline}
+.ord .ord-ok{background:#EFF7F4;border:2px solid #BFDED4;border-radius:18px;padding:22px 18px;text-align:center}
+.ord .ord-ok h3{margin:0 0 6px;font-size:22px;color:#2C6A58}
+.ord .ord-no{font-size:26px;font-weight:800;letter-spacing:1px;color:#26324A;margin:6px 0 14px;direction:ltr}
+.ord .ord-steps{text-align:right;background:#fff;border:1px solid #EADFCB;border-radius:14px;padding:14px 16px;margin-top:12px}
+.ord .ord-steps li{margin-bottom:8px}
+.ord .ord-steps li:last-child{margin-bottom:0}
+.social{display:flex;gap:8px;align-items:center;margin-inline-start:6px}
+.social a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #EADFCB;background:#fff;text-decoration:none;flex:0 0 auto}
+.social a svg{width:21px;height:21px;display:block}
+.social a.wa{color:#25D366}
+.social a.tg{color:#229ED9}
+.social a:hover{border-color:currentColor}
+.ord .ord-tg{text-align:center;font-size:15px;margin:12px 0 0;color:#54617B}
+.ord .ord-tg a{font-weight:700;color:#1F8FC4;text-decoration:none}
+
 </style>
 </head>
 <body>
@@ -68,7 +113,12 @@ footer a{color:inherit}
     <nav class="menu">
       <a href="index.html" aria-current="page">المنتجات</a>
       <a href="stories.html">حكاياتنا</a>
+      <a href="order.html">اطلب</a>
       <a href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.">واتساب</a>
+    <div class="social">
+      <a class="wa" href="https://wa.me/201006732300" target="_blank" rel="noopener" aria-label="اطلب على واتساب" title="واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.465 3.488"/></svg></a>
+      <a class="tg" href="https://t.me/alam_alatfal_bot" target="_blank" rel="noopener" aria-label="اطلب على تليجرام" title="تليجرام"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+    </div>
     </nav>
   </div>
 </header>
@@ -111,6 +161,45 @@ footer a{color:inherit}
     <p style="margin-top:16px"><a class="btn mint" href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D9%85%D8%A7%D8%AC+%D9%85%D8%B7%D8%A8%D9%88%D8%B9+%D8%A8%D8%A7%D8%B3%D9%85+%D8%B7%D9%81%D9%84%D9%8A+%D9%88%D8%B5%D9%88%D8%B1%D8%AA%D9%87.">اطلب على واتساب</a></p>
     <div class="warn"><strong>السعر والشحن:</strong> بيتبقوا واضحين على واتساب قبل تأكيد الطلب. مفيش دفع أونلاين على الموقع.</div>
   </section>
+
+<section id="order" class="ord">
+  <div class="ord-card">
+    <h2>اطلب من هنا</h2>
+    <p class="ord-sub">اكتب بياناتك، وهنرد عليك على واتساب ونأكد السعر والشحن قبل التنفيذ.</p>
+    <form id="orderForm" novalidate autocomplete="on">
+      <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row2">
+        <label class="field"><span>اسم العميل</span><input type="text" name="name" required maxlength="60" placeholder="اسمك"></label>
+        <label class="field"><span>رقم الموبايل / واتساب</span><input type="tel" name="phone" required inputmode="numeric" maxlength="20" placeholder="01xxxxxxxxx"></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>المحافظة</span><select name="gov" required><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="الدقهلية">الدقهلية</option><option value="الشرقية">الشرقية</option><option value="المنوفية">المنوفية</option><option value="القليوبية">القليوبية</option><option value="البحيرة">البحيرة</option><option value="الغربية">الغربية</option><option value="بورسعيد">بورسعيد</option><option value="دمياط">دمياط</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="كفر الشيخ">كفر الشيخ</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option></select></label>
+        <label class="field"><span>اسم الطفل</span><input type="text" name="child" required maxlength="40" placeholder="اسم الطفل"></label>
+      </div>
+      <input type="hidden" name="product" value="ماج مطبوع">
+      <fieldset>
+        <legend>خيار الصورة</legend>
+        <div class="pills">
+          <label class="pill on"><input type="radio" name="image" value="كرتون" checked> رسمة كرتون</label>
+          <label class="pill"><input type="radio" name="image" value="حقيقي"> صورة حقيقية</label>
+        </div>
+      </fieldset>
+      <label class="field"><span>ملاحظات (اختياري)</span><textarea name="notes" maxlength="500" placeholder="أي تفاصيل تحب تضيفها"></textarea></label>
+      <label class="field"><span>طريقة الدفع</span><select name="pay" required><option value="">اختار طريقة الدفع</option><option value="كاش عند الاستلام">كاش عند الاستلام</option><option value="فودافون كاش">فودافون كاش</option><option value="إنستاباي">إنستاباي</option><option value="تحويل بنكي">تحويل بنكي</option></select></label>
+      <button type="submit" class="ord-btn">أرسل الطلب</button>
+      <p class="ord-note">مفيش دفع أونلاين على الموقع. السعر والشحن بيتأكدوا معاك على واتساب الأول.</p>
+      <p class="ord-err" id="ordErr" hidden></p>
+    </form>
+    <div class="ord-ok" id="ordOk" hidden>
+      <h3>تم إرسال طلبك ✅</h3>
+      <p>رقم طلبك:</p>
+      <p class="ord-no" id="ordNo"></p>
+      <ol class="ord-steps" id="ordSteps"></ol>
+      <p class="ord-note">لو حابب تبعت صورة الطفل دلوقتي: <a href="https://wa.me/201006732300" target="_blank" rel="noopener"><b>واتساب 01006732300</b></a></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -119,5 +208,89 @@ footer a{color:inherit}
     <p>© عالم الأطفال</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var API = 'https://script.google.com/macros/s/AKfycbzHY_JMe1SZJFUjVIZDodTzNhXVaqQxYQU-MBiYocwqjjl6OLYvYEJOw0FN_zLSZq6g/exec';
+  var form = document.getElementById('orderForm');
+  if(!form) return;
+  var errBox = document.getElementById('ordErr');
+  var okBox = document.getElementById('ordOk');
+  var btn = form.querySelector('.ord-btn');
+  var govs = ["القاهرة", "الجيزة", "الإسكندرية", "الدقهلية", "الشرقية", "المنوفية", "القليوبية", "البحيرة", "الغربية", "بورسعيد", "دمياط", "الإسماعيلية", "السويس", "كفر الشيخ", "الفيوم", "بني سويف", "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر", "الوادي الجديد", "مطروح", "شمال سيناء", "جنوب سيناء"];
+  var pays = ["كاش عند الاستلام", "فودافون كاش", "إنستاباي", "تحويل بنكي"];
+
+  form.querySelectorAll('.pill input').forEach(function(r){
+    r.addEventListener('change', function(){
+      form.querySelectorAll('.pill').forEach(function(p){p.classList.remove('on');});
+      r.closest('.pill').classList.add('on');
+    });
+  });
+
+  function phoneOk(v){
+    var s = String(v||'').replace(/[^0-9]/g,'');
+    if(s.indexOf('0020')===0) s = s.substring(4);
+    if(s.indexOf('20')===0 && s.length===12) s = '0'+s.substring(2);
+    if(s.length===10 && s.charAt(0)==='1') s = '0'+s;
+    return /^01[0125][0-9]{8}$/.test(s) ? s : '';
+  }
+  function showErr(msg){
+    errBox.hidden = false;
+    errBox.innerHTML = msg;
+    btn.disabled = false;
+    btn.textContent = 'أرسل الطلب';
+  }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    errBox.hidden = true;
+    var d = {
+      name: form.name.value.trim(),
+      phone: form.phone.value.trim(),
+      gov: form.gov.value,
+      child: form.child.value.trim(),
+      product: form.product.value,
+      image: (form.querySelector('input[name=image]:checked')||{}).value || '',
+      notes: form.notes.value.trim(),
+      pay: form.pay.value,
+      hp: form.hp.value,
+      page: location.pathname
+    };
+    if(d.name.length < 2) return showErr('اكتب اسم العميل.');
+    if(!phoneOk(d.phone)) return showErr('رقم الموبايل مش صحيح. اكتبه 11 رقم زي 01xxxxxxxxx.');
+    if(!d.gov) return showErr('اختار المحافظة.');
+    if(!d.child) return showErr('اكتب اسم الطفل.');
+    if(!d.product) return showErr('اختار المنتج.');
+    if(!d.pay) return showErr('اختار طريقة الدفع.');
+    d.phone = phoneOk(d.phone);
+
+    btn.disabled = true;
+    btn.textContent = 'بيتبعت...';
+    fetch(API, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(d)
+    }).then(function(r){ return r.json(); }).then(function(j){
+      if(j && j.ok && j.order){
+        form.hidden = true;
+        okBox.hidden = false;
+        document.getElementById('ordNo').textContent = j.order;
+        var steps = [
+          'هنكلمك على واتساب من الرقم <b>01006732300</b> نأكد السعر والشحن.',
+          'بعد التأكيد ابعت صورة الطفل على نفس رقم الواتساب (لو اخترت صورة حقيقية أو كرتون).',
+          'الدفع: <b>' + d.pay + '</b> — ' + (d.pay === 'كاش عند الاستلام' ? 'بتدفع عند الاستلام.' : 'هنبعتلك تفاصيل التحويل على واتساب بعد تأكيد الطلب.'),
+          'من غير تأكيد على واتساب الطلب مش نهائي.'
+        ];
+        document.getElementById('ordSteps').innerHTML = steps.map(function(s){return '<li>'+s+'</li>';}).join('');
+        okBox.scrollIntoView({behavior:'smooth', block:'center'});
+      } else {
+        showErr('مش عرفنا نسجل الطلب. جرب تاني، أو ابعتلنا على <a href="https://wa.me/201006732300" target="_blank" rel="noopener">واتساب 01006732300</a>.');
+      }
+    }).catch(function(){
+      showErr('النت قطع. جرب تاني، أو ابعتلنا على <a href="https://wa.me/201006732300" target="_blank" rel="noopener">واتساب 01006732300</a>.');
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
