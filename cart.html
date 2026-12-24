@@ -39,6 +39,7 @@ p{margin:0}
 .btn:hover{background:var(--brand-2);transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn--accent{background:var(--accent);color:#3B2A05}
 .btn--accent:hover{background:#E9A62B}
+.btn[hidden]{display:none!important}
 .btn--ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn--ghost:hover{background:var(--sand);border-color:#D9D2C7}
 .btn--lg{padding:16px 30px;font-size:16px}
@@ -230,13 +231,33 @@ p{margin:0}
 }
 
 
+/* ---------- floating checkout ---------- */
+.floatbuy{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));inset-inline-start:50%;transform:translateX(50%);z-index:66;display:inline-flex;align-items:center;gap:10px;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:14px 22px;border-radius:99px;box-shadow:0 10px 26px rgba(27,36,48,.28);text-decoration:none;transition:transform .15s ease,background .15s ease}
+.floatbuy:hover{background:var(--brand-2);transform:translateX(50%) translateY(-1px)}
+.floatbuy[hidden]{display:none}
+.floatbuy .fb__count{background:#fff;color:var(--brand);border-radius:99px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;padding:0 6px;font-variant-numeric:tabular-nums}
+body.has-float .sticky-cta{display:none!important}
+body.has-float{padding-bottom:96px}
+@media(min-width:761px){
+ .floatbuy{inset-inline-start:auto;inset-inline-end:26px;transform:none;bottom:26px}
+ .floatbuy:hover{transform:translateY(-1px)}
+}
+/* receipt upload */
+.rc__box{margin-top:14px}
+.rc__prev{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:280px;background:#fff}
+.rc__prev img{display:block;width:100%;height:auto}
+.rc__row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rc__msg{font-size:13px;margin-top:10px;line-height:1.7}
+.rc__msg.ok{color:#245C51}
+.rc__msg.err{color:#9E2F22}
+.rc__note{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-top:10px}
 /* ---------- cart ---------- */
 .cartlink{position:relative;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
 .cartlink:hover{background:var(--sand)}
 .cartlink svg{width:17px;height:17px}
 .cartbadge[hidden]{display:none}
 .cartbadge{position:absolute;top:-6px;inset-inline-start:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--accent);color:#3B2A05;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
-.toast{position:fixed;inset-inline:0;bottom:86px;z-index:70;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast{position:fixed;inset-inline:0;bottom:100px;z-index:70;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
 .toast.on{opacity:1}
 .toast span{background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:99px;box-shadow:var(--shadow)}
 .addbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow)}
@@ -379,6 +400,19 @@ p{margin:0}
                 <li>نبعتلك التصميم قبل الطباعة، وبعد موافقتك نطبع ونشحن.</li>
               </ol>
             </div>
+            <div class="ok__box rc__box" id="receiptBox">
+              <h4>صورة التحويل (اختياري)</h4>
+              <p>لو حوّلت، ارفع صورة التحويل هنا عشان نبدأ التنفيذ. الصورة بتوصل لمستر مصطفى بس، ومحدش بيشوفها غير فريق الطباعة، وبتتحذف بعد تسليم الطلب.</p>
+              <input type="file" id="rcFile" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
+              <div class="rc__row">
+                <button type="button" class="btn btn--ghost" id="rcPick">اختار صورة التحويل</button>
+                <button type="button" class="btn btn--accent" id="rcSend" hidden>ارفع الصورة</button>
+              </div>
+              <div class="rc__prev" id="rcPrev" hidden><img id="rcImg" alt="معاينة صورة التحويل"></div>
+              <p class="rc__msg" id="rcMsg"></p>
+              <a class="btn btn--ghost" id="rcWa" href="https://wa.me/201006732300" target="_blank" rel="noopener" style="margin-top:6px">ابعت صورة التحويل على واتساب</a>
+              <p class="rc__note">الرفع مش إجباري — تقدر تبعت الصورة على واتساب ورقم الطلب جاهز في الرسالة.</p>
+            </div>
             <p style="margin-top:16px"><a class="btn btn--ghost" href="index.html#products">رجوع للمنتجات</a></p>
           </div>
         </div>
@@ -452,6 +486,8 @@ p{margin:0}
   document.getElementById('goCheckout').addEventListener('click',function(){
     if(!read().length) return;
     wrap.hidden=true; cw.hidden=false; setStep(1);
+    var fb=document.getElementById('floatBuy'); if(fb){ fb.hidden=true; }
+    document.body.classList.remove('has-float');
     cw.scrollIntoView({behavior:'smooth',block:'start'});
   });
   document.getElementById('backToCart').addEventListener('click',function(){ cw.hidden=true; wrap.hidden=false; });
@@ -516,6 +552,7 @@ p{margin:0}
       if(j && j.ok && j.order){
         cw.hidden=true; okBox.hidden=false;
         document.getElementById('ordNo').textContent=j.order;
+        rcOrder=j.order; rcWaLink();
         var cash=(d.pay==='كاش عند الاستلام');
         document.getElementById('payLine').innerHTML = cash
           ? 'إنت اخترت <b>كاش عند الاستلام</b> — بتدفع للمندوب وقت ما يوصلك.'
@@ -523,6 +560,8 @@ p{margin:0}
         window.__orderedItems=items;
         window.AACart.clear();
         var st=document.querySelector('.sticky-cta'); if(st) st.style.display='none';
+        var fbx=document.getElementById('floatBuy'); if(fbx){ fbx.hidden=true; }
+        document.body.classList.remove('has-float');
         document.body.style.paddingBottom='0';
         okBox.scrollIntoView({behavior:'smooth',block:'center'});
       } else {
@@ -542,6 +581,63 @@ p{margin:0}
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(n).then(done,fb); } else { fb(); }
     });
   });
+  /* ---- receipt upload ---- */
+  var rcOrder='';
+  var rcFile=document.getElementById('rcFile'), rcPick=document.getElementById('rcPick'),
+      rcSend=document.getElementById('rcSend'), rcPrev=document.getElementById('rcPrev'),
+      rcImg=document.getElementById('rcImg'), rcMsg=document.getElementById('rcMsg'),
+      rcWa=document.getElementById('rcWa');
+  var rcData='', rcMime='';
+  function rcSay(t,kind){ rcMsg.className='rc__msg'+(kind?' '+kind:''); rcMsg.textContent=t; }
+  function rcWaLink(){
+    if(!rcOrder) return;
+    rcWa.href='https://wa.me/201006732300?text='+encodeURIComponent('مرحبًا، دي صورة التحويل لطلب رقم '+rcOrder);
+  }
+  if(rcPick){
+    rcPick.addEventListener('click',function(){ rcFile.click(); });
+    rcFile.addEventListener('change',function(){
+      var f=rcFile.files&&rcFile.files[0]; if(!f) return;
+      if(!/^image\//.test(f.type)){ rcSay('الملف مش صورة. اختار صورة JPG أو PNG.','err'); return; }
+      if(f.size>12*1024*1024){ rcSay('الصورة كبيرة أوي. جرب صورة أصغر.','err'); return; }
+      rcSay('بنجهّز الصورة...');
+      var img=new Image(), url=URL.createObjectURL(f);
+      img.onload=function(){
+        var max=1600, w=img.width, h=img.height;
+        if(w>max){ h=Math.round(h*max/w); w=max; }
+        var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        var durl=cv.toDataURL('image/jpeg',0.8);
+        rcData=durl.split(',')[1]; rcMime='image/jpeg';
+        rcImg.src=durl; rcPrev.hidden=false; rcSend.hidden=false;
+        rcSay('الصورة جاهزة للرفع.','');
+        URL.revokeObjectURL(url);
+      };
+      img.onerror=function(){ rcSay('مش عارفين نقرا الصورة. جرب صورة تانية.','err'); URL.revokeObjectURL(url); };
+      img.src=url;
+    });
+    rcSend.addEventListener('click',function(){
+      if(!rcData){ rcSay('اختار صورة الأول.','err'); return; }
+      rcSend.disabled=true; rcSend.textContent='بيترفع...'; rcSay('بنرفع الصورة...');
+      fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({receipt:{order:rcOrder,mime:rcMime,data:rcData}})})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        rcSend.disabled=false; rcSend.textContent='ارفع الصورة';
+        if(j && j.ok){
+          rcSay('وصلت الصورة ✓ هنراجعها ونبدأ التنفيذ.','ok');
+          rcSend.hidden=true; rcPick.hidden=true; rcPrev.hidden=true;
+        } else {
+          var m={bad_order:'مش عارفين نربط الصورة بالطلب.',no_data:'مفيش صورة مرفوعة.',bad_type:'نوع الملف مش مدعوم.',
+                 bad_base64:'الصورة مش مقروءة.',too_big:'الصورة أكبر من الحد.',not_an_image:'الملف مش صورة.',
+                 order_not_found:'مش لاقيين الطلب ده.',drive_failed:'مش عارفين نحفظ الصورة دلوقتي.'};
+          rcSay((m[(j&&j.error)||'']||'مش عارفين نرفع الصورة دلوقتي.')+' جرّب تاني أو ابعتها على واتساب.','err');
+        }
+      }).catch(function(){
+        rcSend.disabled=false; rcSend.textContent='ارفع الصورة';
+        rcSay('النت قطع. جرّب تاني أو ابعتها على واتساب.','err');
+      });
+    });
+  }
   renderCart(); setStep(1);
 })();
 </script>
@@ -583,9 +679,22 @@ p{margin:0}
   function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
   function write(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} render(); }
   function count(c){ return (c||read()).reduce(function(s,i){ return s+(i.qty||1); },0); }
+  function floatBar(n){
+    var fb=document.getElementById('floatBuy');
+    if(!fb){
+      fb=document.createElement('a');
+      fb.id='floatBuy'; fb.className='floatbuy'; fb.href='cart.html';
+      fb.innerHTML='<span class="fb__count">0</span><span>إتمام الشراء</span>';
+      document.body.appendChild(fb);
+    }
+    fb.querySelector('.fb__count').textContent=n;
+    fb.hidden=(n===0);
+    document.body.classList.toggle('has-float', n>0);
+  }
   function render(){
     var c=read(), n=count(c);
     [].slice.call(document.querySelectorAll('[data-cart-count]')).forEach(function(el){ el.textContent=n; el.hidden=(n===0); });
+    floatBar(n);
     document.dispatchEvent(new CustomEvent('cart:change',{detail:c}));
   }
   function toast(msg){
