@@ -39,6 +39,7 @@ p{margin:0}
 .btn:hover{background:var(--brand-2);transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn--accent{background:var(--accent);color:#3B2A05}
 .btn--accent:hover{background:#E9A62B}
+.btn[hidden]{display:none!important}
 .btn--ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn--ghost:hover{background:var(--sand);border-color:#D9D2C7}
 .btn--lg{padding:16px 30px;font-size:16px}
@@ -230,13 +231,33 @@ p{margin:0}
 }
 
 
+/* ---------- floating checkout ---------- */
+.floatbuy{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));inset-inline-start:50%;transform:translateX(50%);z-index:66;display:inline-flex;align-items:center;gap:10px;background:var(--brand);color:#fff;font-weight:800;font-size:15px;padding:14px 22px;border-radius:99px;box-shadow:0 10px 26px rgba(27,36,48,.28);text-decoration:none;transition:transform .15s ease,background .15s ease}
+.floatbuy:hover{background:var(--brand-2);transform:translateX(50%) translateY(-1px)}
+.floatbuy[hidden]{display:none}
+.floatbuy .fb__count{background:#fff;color:var(--brand);border-radius:99px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;padding:0 6px;font-variant-numeric:tabular-nums}
+body.has-float .sticky-cta{display:none!important}
+body.has-float{padding-bottom:96px}
+@media(min-width:761px){
+ .floatbuy{inset-inline-start:auto;inset-inline-end:26px;transform:none;bottom:26px}
+ .floatbuy:hover{transform:translateY(-1px)}
+}
+/* receipt upload */
+.rc__box{margin-top:14px}
+.rc__prev{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:280px;background:#fff}
+.rc__prev img{display:block;width:100%;height:auto}
+.rc__row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rc__msg{font-size:13px;margin-top:10px;line-height:1.7}
+.rc__msg.ok{color:#245C51}
+.rc__msg.err{color:#9E2F22}
+.rc__note{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-top:10px}
 /* ---------- cart ---------- */
 .cartlink{position:relative;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
 .cartlink:hover{background:var(--sand)}
 .cartlink svg{width:17px;height:17px}
 .cartbadge[hidden]{display:none}
 .cartbadge{position:absolute;top:-6px;inset-inline-start:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--accent);color:#3B2A05;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
-.toast{position:fixed;inset-inline:0;bottom:86px;z-index:70;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast{position:fixed;inset-inline:0;bottom:100px;z-index:70;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
 .toast.on{opacity:1}
 .toast span{background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:99px;box-shadow:var(--shadow)}
 .addbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow)}
@@ -402,9 +423,22 @@ p{margin:0}
   function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
   function write(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} render(); }
   function count(c){ return (c||read()).reduce(function(s,i){ return s+(i.qty||1); },0); }
+  function floatBar(n){
+    var fb=document.getElementById('floatBuy');
+    if(!fb){
+      fb=document.createElement('a');
+      fb.id='floatBuy'; fb.className='floatbuy'; fb.href='cart.html';
+      fb.innerHTML='<span class="fb__count">0</span><span>إتمام الشراء</span>';
+      document.body.appendChild(fb);
+    }
+    fb.querySelector('.fb__count').textContent=n;
+    fb.hidden=(n===0);
+    document.body.classList.toggle('has-float', n>0);
+  }
   function render(){
     var c=read(), n=count(c);
     [].slice.call(document.querySelectorAll('[data-cart-count]')).forEach(function(el){ el.textContent=n; el.hidden=(n===0); });
+    floatBar(n);
     document.dispatchEvent(new CustomEvent('cart:change',{detail:c}));
   }
   function toast(msg){
