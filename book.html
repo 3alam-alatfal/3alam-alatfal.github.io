@@ -228,6 +228,29 @@ p{margin:0}
  .ok__no{font-size:19px}
 }
 
+
+/* ---------- cart ---------- */
+.cartlink{position:relative;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
+.cartlink:hover{background:var(--sand)}
+.cartlink svg{width:17px;height:17px}
+.cartbadge[hidden]{display:none}
+.cartbadge{position:absolute;top:-6px;inset-inline-start:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--accent);color:#3B2A05;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.toast{position:fixed;inset-inline:0;bottom:86px;z-index:70;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+.toast span{background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:99px;box-shadow:var(--shadow)}
+.addbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow)}
+.qty{display:inline-flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.qty button{border:0;background:#fff;width:40px;height:44px;font:inherit;font-size:18px;font-weight:800;cursor:pointer;color:var(--ink)}
+.qty button:hover{background:var(--sand)}
+.qty input{width:52px;height:44px;border:0;text-align:center;font:inherit;font-weight:800;font-size:15px;background:#fff;color:var(--ink)}
+.cartrow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.cartrow:last-child{border-bottom:0}
+.cartrow h4{font-size:15.5px;margin-bottom:4px}
+.cartrow .meta{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.cartrow .rm{border:0;background:none;color:#9E2F22;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 0}
+.cartempty{text-align:center;padding:30px 0}
+.carttotal{display:flex;justify-content:space-between;align-items:center;padding-top:14px;font-weight:800}
+
 /* responsive */
 @media(max-width:980px){
  .grid-products{grid-template-columns:repeat(2,1fr)}
@@ -239,7 +262,6 @@ p{margin:0}
 @media(max-width:760px){
   .nav{display:none}
  .header .btn{display:none}
- .topbar .container>span:nth-child(2){display:none}
  .topbar{font-size:11.5px;padding:8px 0}
  .header .container{min-height:58px;gap:10px}
  .hero__grid{grid-template-columns:1fr;padding:26px 0 34px}
@@ -263,6 +285,7 @@ p{margin:0}
   <div class="container">
     <a class="brand" href="index.html"><svg viewBox='0 0 32 44' aria-hidden='true'><path d='M16 1c8.3 0 14 6 14 14 0 8.6-8.6 16.3-11.6 19h-4.8C10.6 31.3 2 23.6 2 15 2 7 7.7 1 16 1z' fill='#2E6F63'/><ellipse cx='11' cy='12' rx='2.6' ry='3.6' fill='#fff' opacity='.7'/><path d='M16 34c0 4 3 5 3 8' fill='none' stroke='#1B2430' stroke-width='1.4' stroke-linecap='round'/></svg><span>عالم الأطفال</span></a>
     <nav class="nav"><a href="index.html" aria-current="page">المنتجات</a><a href="stories.html">حكاياتنا</a></nav>
+    <a class="cartlink" href="cart.html" data-cart-link><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 4h2l2.4 11.2a2 2 0 002 1.6h7.9a2 2 0 002-1.6L21 8H6'/><circle cx='10' cy='20' r='1.4'/><circle cx='18' cy='20' r='1.4'/></svg> السلة<span class="cartbadge" data-cart-count hidden>0</span></a>
     <a class="btn" href="#order">اطلب دلوقتي</a>
   </div>
 </header>
@@ -288,98 +311,31 @@ p{margin:0}
   <div class="container ord__grid">
     <div class="ord__card">
       <h2 style="font-size:22px;margin-bottom:6px">اطلب كتاب تلوين مطبوع</h2>
-      <p class="muted" style="font-size:14px;margin-bottom:20px">٣ خطوات بس، وكل حاجة جوه الموقع.</p>
-      <ol class="wiz__bar" id="wizBar">
-        <li data-s="1" class="is-on" aria-current="step"><span class="wiz__n">١</span><span class="wiz__t">بياناتك</span></li>
-        <li data-s="2"><span class="wiz__n">٢</span><span class="wiz__t">الطفل والتخصيص</span></li>
-        <li data-s="3"><span class="wiz__n">٣</span><span class="wiz__t">الدفع والتأكيد</span></li>
-      </ol>
-      <div class="wiz__prog"><span id="wizProg" style="width:33%"></span></div>
-      <p class="wiz__count">خطوة <b id="wizNow">١</b> من ٣</p>
-      <form id="orderForm" novalidate autocomplete="on">
-        <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="product" value="كتاب تلوين مطبوع">
-
-        <div class="wstep is-on" data-step="1">
-          <h3 class="wiz__ttl">بياناتك</h3>
-          <div class="row2">
-            <label class="field"><span>اسم العميل</span><input type="text" name="name" maxlength="60" placeholder="اسمك" autocomplete="name"></label>
-            <label class="field"><span>رقم الموبايل / واتساب</span><input type="tel" name="phone" inputmode="numeric" maxlength="20" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+      <p class="muted" style="font-size:14px;margin-bottom:20px">حدد التخصيص والكمية، وأضفه للسلة. تقدر تضيف أكتر من منتج في نفس الطلب.</p>
+      <form id="addForm" data-slug="book" data-product="كتاب تلوين مطبوع" novalidate>
+        <label class="field"><span>اسم الطفل (بيتطبع على المنتج)</span><input type="text" name="child" maxlength="40" placeholder="اسم الطفل"></label>
+        <fieldset style="border:0;padding:0;margin:0 0 16px">
+          <legend style="font-size:13px;font-weight:700;margin-bottom:8px">شكل الصورة</legend>
+          <div class="pills">
+            <label class="pill on"><input type="radio" name="image" value="كرتون" checked> رسمة كرتون</label>
+            <label class="pill"><input type="radio" name="image" value="حقيقي"> صورة حقيقية</label>
           </div>
-          <label class="field"><span>المحافظة</span><select name="gov"><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="الدقهلية">الدقهلية</option><option value="الشرقية">الشرقية</option><option value="المنوفية">المنوفية</option><option value="القليوبية">القليوبية</option><option value="البحيرة">البحيرة</option><option value="الغربية">الغربية</option><option value="بورسعيد">بورسعيد</option><option value="دمياط">دمياط</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="كفر الشيخ">كفر الشيخ</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option></select></label>
-          <p class="wiz__fine">بنحتاج الرقم عشان نأكد الطلب والشحن معاك.</p>
+        </fieldset>
+        <div style="margin-bottom:16px">
+          <span style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">الكمية</span>
+          <div class="qty"><button type="button" data-q="-1" aria-label="أنقص">−</button><input type="number" name="qty" value="1" min="1" max="20" inputmode="numeric" aria-label="الكمية"><button type="button" data-q="1" aria-label="زود">+</button></div>
         </div>
-
-        <div class="wstep" data-step="2">
-          <h3 class="wiz__ttl">الطفل والتخصيص</h3>
-          <label class="field"><span>اسم الطفل (بيتطبع على المنتج)</span><input type="text" name="child" maxlength="40" placeholder="اسم الطفل"></label>
-          <fieldset style="border:0;padding:0;margin:0 0 14px">
-            <legend style="font-size:13px;font-weight:700;margin-bottom:8px">شكل الصورة</legend>
-            <div class="pills">
-              <label class="pill on"><input type="radio" name="image" value="كرتون" checked> رسمة كرتون</label>
-              <label class="pill"><input type="radio" name="image" value="حقيقي"> صورة حقيقية</label>
-            </div>
-          </fieldset>
-          <label class="field"><span>ملاحظات (اختياري)</span><textarea name="notes" maxlength="500" placeholder="أي تفاصيل تحب تضيفها"></textarea></label>
-          <p class="wiz__fine">صورة الطفل مش مطلوبة دلوقتي — بنطلبها منك بعد تأكيد الطلب.</p>
-        </div>
-
-        <div class="wstep" data-step="3">
-          <h3 class="wiz__ttl">الدفع والتأكيد</h3>
-          <label class="field"><span>طريقة الدفع</span><select name="pay"><option value="">اختار طريقة الدفع</option><option value="إنستاباي" selected>إنستاباي</option><option value="فودافون كاش">فودافون كاش</option><option value="كاش عند الاستلام">كاش عند الاستلام</option></select></label>
-          <p class="wiz__fine" id="payHint" style="margin-top:-6px;margin-bottom:12px"></p>
-          <div class="review">
-            <h4>ملخص الطلب</h4>
-            <dl>
-              <dt>العميل</dt><dd id="rvName">—</dd>
-              <dt>الموبايل</dt><dd id="rvPhone">—</dd>
-              <dt>المحافظة</dt><dd id="rvGov">—</dd>
-              <dt>الطفل</dt><dd id="rvChild">—</dd>
-              <dt>شكل الصورة</dt><dd id="rvImage">—</dd>
-              <dt>الدفع</dt><dd id="rvPay">—</dd>
-            </dl>
-          </div>
-          <div class="paynote">السعر النهائي والشحن بيتأكدوا معاك على رقمك بعد الطلب. مفيش أي دفع على الموقع.</div>
-          <p class="wiz__fine">بالضغط على «تأكيد الطلب» إنت موافق إننا نكلمك على الرقم اللي كتبته.</p>
-        </div>
-
+        <label class="field"><span>ملاحظات على البند (اختياري)</span><textarea name="notes" maxlength="300" placeholder="أي تفاصيل تحب تضيفها"></textarea></label>
+        <p class="wiz__err" id="addErr" hidden></p>
         <div class="wiz__nav">
-          <button type="button" class="btn btn--ghost" id="wizPrev" hidden>السابق</button>
-          <button type="button" class="btn" id="wizNext">التالي</button>
-          <button type="submit" class="btn btn--accent" id="wizSubmit" hidden>تأكيد الطلب</button>
+          <button type="submit" class="btn btn--accent addbtn">أضف للسلة</button>
+          <a class="btn btn--ghost" href="cart.html">شوف السلة</a>
         </div>
-        <p class="wiz__err" id="ordErr" hidden></p>
-        <p class="wiz__fine">عندك سؤال قبل الطلب؟ <a href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.">كلّمنا على واتساب</a> أو <a href="https://t.me/alam_alatfal_bot" target="_blank" rel="noopener">تليجرام</a>.</p>
+        <p class="wiz__fine">صورة الطفل مش مطلوبة دلوقتي — بنطلبها منك بعد تأكيد الطلب.</p>
       </form>
-
-      <div class="ord__ok" id="ordOk" hidden>
-        <div class="ok__badge">✓</div>
-        <h3>تم استلام طلبك</h3>
-        <p class="muted" style="font-size:13.5px">احتفظ برقم الطلب ده</p>
-        <p class="ok__no" id="ordNo"></p>
-        <div class="ok__box" id="payBox">
-          <h4>الدفع</h4>
-          <p style="margin-bottom:8px">حوّل على الرقم ده:</p>
-          <div class="payrow"><span>إنستاباي</span><b>01006732300</b><button type="button" class="copy" data-num="01006732300">نسخ</button></div>
-          <div class="payrow"><span>فودافون كاش</span><b>01006732300</b><button type="button" class="copy" data-num="01006732300">نسخ</button></div>
-          <p id="payLine" style="font-size:13px">هنبعتلك المبلغ النهائي بعد تأكيد السعر والشحن، وبعدها تحوّل عليه.</p>
-          <p class="payalt">أو <b>كاش عند الاستلام</b>: بتدفع للمندوب وقت ما يوصلك، من غير أي تحويل.</p>
-        </div>
-        <div class="ok__box">
-          <h4>الخطوات الجاية</h4>
-          <ol>
-            <li>هنكلمك على الرقم اللي كتبته نأكد السعر والشحن.</li>
-            <li>بعد التأكيد بنطلب صورة الطفل لو عايز كرتون أو صورة حقيقية.</li>
-            <li>نبعتلك التصميم قبل الطباعة، وبعد موافقتك نطبع ونشحن.</li>
-          </ol>
-        </div>
-        <p class="wiz__fine">تحب تبعت صورة الطفل دلوقتي؟ <a href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.">واتساب 01006732300</a> — اختياري، مش لازم لإتمام الطلب.</p>
-        <p style="margin-top:16px"><a class="btn btn--ghost" href="index.html">رجوع للمنتجات</a></p>
-      </div>
     </div>
-
-    <aside class="ord__summary" aria-label="ملخص الطلب">
-      <h3>ملخص الطلب</h3>
+    <aside class="ord__summary" aria-label="ملخص البند">
+      <h3>البند</h3>
       <div class="ord__prod">
         <div class="ord__thumb"><div class="ph ph--book " role="img" aria-label="كتاب تلوين مطبوع على ترابيزة، الغلاف عليه رسمة كرتون لطفل، وجنبه صفحات أبيض وأسود"></div></div>
         <div><strong>كتاب تلوين مطبوع</strong><span>السعر: يُعلن قريبًا</span></div>
@@ -387,175 +343,49 @@ p{margin:0}
       <ul class="ord__lines">
         <li><span>الاسم على المنتج</span><b id="sumChild">—</b></li>
         <li><span>شكل الصورة</span><b id="sumImage">رسمة كرتون</b></li>
-        <li><span>طريقة الدفع</span><b id="sumPay">—</b></li>
+        <li><span>الكمية</span><b id="sumQty">1</b></li>
         <li><span>الشحن</span><b>يتفق عليه بعد التأكيد</b></li>
       </ul>
-      <p class="ord__hint">الطلب بيتم من الموقع في ٣ خطوات. الدفع كاش عند الاستلام أو تحويل بعد التأكيد.</p>
+      <p class="ord__hint">الطلب بيتم من الموقع، والدفع إنستاباي أو فودافون كاش أو كاش عند الاستلام.</p>
     </aside>
   </div>
 </section>
-
-
 <script>
 (function(){
-  var API='https://script.google.com/macros/s/AKfycbzHY_JMe1SZJFUjVIZDodTzNhXVaqQxYQU-MBiYocwqjjl6OLYvYEJOw0FN_zLSZq6g/exec';
-  var form=document.getElementById('orderForm'); if(!form) return;
-  var steps=[].slice.call(form.querySelectorAll('.wstep'));
-  var bar=[].slice.call(document.querySelectorAll('#wizBar li'));
-  var prev=document.getElementById('wizPrev'), next=document.getElementById('wizNext'), sub=document.getElementById('wizSubmit');
-  var errBox=document.getElementById('ordErr'), okBox=document.getElementById('ordOk');
-  var prog=document.getElementById('wizProg'), nowEl=document.getElementById('wizNow');
-  var card=document.querySelector('.ord__card');
-  var AR=['١','٢','٣'], cur=1;
-
-  function phoneOk(v){
-    var s=String(v||'').replace(/[^0-9]/g,'');
-    if(s.indexOf('0020')===0) s=s.substring(4);
-    if(s.indexOf('20')===0 && s.length===12) s='0'+s.substring(2);
-    if(s.length===10 && s.charAt(0)==='1') s='0'+s;
-    return /^01[0125][0-9]{8}$/.test(s)?s:'';
-  }
-  function showErr(m){ errBox.hidden=false; errBox.textContent=m; }
-  function hideErr(){ errBox.hidden=true; }
-
+  var f=document.getElementById('addForm'); if(!f) return;
+  var qtyIn=f.querySelector('input[name=qty]');
+  f.querySelectorAll('[data-q]').forEach(function(b){
+    b.addEventListener('click',function(){ qtyIn.value=Math.max(1,Math.min(20,(+qtyIn.value||1)+(+b.getAttribute('data-q')))); sync(); });
+  });
   function sync(){
-    var img=(form.querySelector('input[name=image]:checked')||{}).value||'رسمة كرتون';
-    var child=form.child.value.trim()||'—';
-    var pay=form.pay.value||'—';
-    document.getElementById('sumChild').textContent=child;
-    document.getElementById('sumImage').textContent=img;
-    document.getElementById('sumPay').textContent=pay;
-    document.getElementById('rvName').textContent=form.name.value.trim()||'—';
-    document.getElementById('rvPhone').textContent=form.phone.value.trim()||'—';
-    document.getElementById('rvGov').textContent=form.gov.value||'—';
-    document.getElementById('rvChild').textContent=child;
-    document.getElementById('rvImage').textContent=img;
-    document.getElementById('rvPay').textContent=pay;
+    document.getElementById('sumChild').textContent=f.child.value.trim()||'—';
+    document.getElementById('sumImage').textContent=(f.querySelector('input[name=image]:checked')||{}).value||'رسمة كرتون';
+    document.getElementById('sumQty').textContent=qtyIn.value||'1';
   }
-  function setStep(n){
-    cur=n;
-    steps.forEach(function(s){ s.classList.toggle('is-on',+s.getAttribute('data-step')===n); });
-    bar.forEach(function(li){
-      var k=+li.getAttribute('data-s');
-      li.classList.toggle('is-on',k===n);
-      li.classList.toggle('is-done',k<n);
-      li.querySelector('.wiz__n').textContent = k<n?'✓':AR[k-1];
-      li.setAttribute('aria-current', k===n?'step':'false');
+  f.querySelectorAll('input').forEach(function(el){ el.addEventListener('input',sync); el.addEventListener('change',sync); });
+  f.querySelectorAll('.pill input').forEach(function(r){
+    r.addEventListener('change',function(){ f.querySelectorAll('.pill').forEach(function(x){x.classList.remove('on');}); r.closest('.pill').classList.add('on'); sync(); });
+  });
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var err=document.getElementById('addErr');
+    if(!f.child.value.trim()){ err.hidden=false; err.textContent='اكتب اسم الطفل عشان يطبع على المنتج.'; f.child.focus(); return; }
+    err.hidden=true;
+    window.AACart.add({
+      slug:f.getAttribute('data-slug'),
+      product:f.getAttribute('data-product'),
+      qty:Math.max(1,+qtyIn.value||1),
+      child:f.child.value.trim(),
+      image:(f.querySelector('input[name=image]:checked')||{}).value||'كرتون',
+      notes:f.notes.value.trim()
     });
-    prog.style.width=(n/3*100)+'%';
-    nowEl.textContent=AR[n-1];
-    prev.hidden=(n===1); next.hidden=(n===3); sub.hidden=(n!==3);
-    hideErr(); sync();
-  }
-  function validate(step){
-    var d={
-      name:form.name.value.trim(), phone:form.phone.value.trim(), gov:form.gov.value,
-      child:form.child.value.trim(), pay:form.pay.value
-    };
-    if(step===1){
-      if(d.name.length<2) return 'اكتب اسم العميل.';
-      if(!phoneOk(d.phone)) return 'رقم الموبايل مش صحيح — اكتبه ١١ رقم زي 01xxxxxxxxx.';
-      if(!d.gov) return 'اختار المحافظة.';
-    }
-    if(step===2){
-      if(!d.child) return 'اكتب اسم الطفل عشان يطبع على المنتج.';
-      if(!(form.querySelector('input[name=image]:checked')||{}).value) return 'اختار شكل الصورة: رسمة كرتون ولا صورة حقيقية.';
-    }
-    if(step===3){
-      if(!d.pay) return 'اختار طريقة الدفع.';
-    }
-    return '';
-  }
-  next.addEventListener('click',function(){
-    var m=validate(cur); if(m) return showErr(m);
-    setStep(Math.min(3,cur+1));
-    card.scrollIntoView({behavior:'smooth',block:'start'});
+    window.AACart.toast('اتضاف للسلة ✓');
+    f.querySelector('.addbtn').textContent='اتضاف ✓ — أضف تاني';
   });
-  prev.addEventListener('click',function(){
-    setStep(Math.max(1,cur-1));
-    card.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-  bar.forEach(function(li){
-    li.addEventListener('click',function(){
-      var k=+li.getAttribute('data-s');
-      if(k<cur){ setStep(k); card.scrollIntoView({behavior:'smooth',block:'start'}); }
-    });
-  });
-  [].slice.call(form.querySelectorAll('input,select,textarea')).forEach(function(el){
-    el.addEventListener('input',sync); el.addEventListener('change',sync);
-  });
-  form.querySelectorAll('.pill input').forEach(function(r){
-    r.addEventListener('change',function(){
-      form.querySelectorAll('.pill').forEach(function(p){p.classList.remove('on');});
-      r.closest('.pill').classList.add('on');
-      sync();
-    });
-  });
-  form.addEventListener('submit',function(ev){
-    ev.preventDefault(); hideErr();
-    for(var i=1;i<=3;i++){ var m=validate(i); if(m){ setStep(i); return showErr(m); } }
-    var d={
-      name:form.name.value.trim(),
-      phone:phoneOk(form.phone.value.trim()),
-      gov:form.gov.value,
-      child:form.child.value.trim(),
-      product:form.product.value,
-      image:(form.querySelector('input[name=image]:checked')||{}).value||'',
-      notes:form.notes.value.trim(),
-      pay:form.pay.value,
-      hp:form.hp.value,
-      page:location.pathname
-    };
-    sub.disabled=true; sub.textContent='بيتبعت...';
-    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
-    .then(function(r){return r.json();})
-    .then(function(j){
-      if(j && j.ok && j.order){
-        form.hidden=true; okBox.hidden=false;
-        var sticky=document.querySelector('.sticky-cta'); if(sticky) sticky.style.display='none';
-        document.body.style.paddingBottom='0';
-        document.getElementById('ordNo').textContent=j.order;
-        var cash=(d.pay==='كاش عند الاستلام');
-        document.getElementById('payLine').innerHTML = cash
-          ? 'إنت اخترت <b>كاش عند الاستلام</b> — بتدفع للمندوب وقت ما يوصلك. ولو حبيت تحوّل بدري، الرقم فوق.'
-          : 'إنت اخترت <b>'+d.pay+'</b> — هنبعتلك المبلغ النهائي على رقمك <b>'+d.phone+'</b> بعد تأكيد السعر والشحن، وبعدها تحوّل على الرقم اللي فوق.';
-        okBox.scrollIntoView({behavior:'smooth',block:'center'});
-      } else {
-        sub.disabled=false; sub.textContent='تأكيد الطلب';
-        showErr('مش عرفنا نسجل الطلب. جرب تاني، أو كلّمنا على واتساب 01006732300.');
-      }
-    }).catch(function(){
-      sub.disabled=false; sub.textContent='تأكيد الطلب';
-      showErr('النت قطع. جرب تاني، أو كلّمنا على واتساب 01006732300.');
-    });
-  });
-  [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var n=btn.getAttribute('data-num')||'01006732300';
-      function done(){ btn.textContent='تم النسخ ✓'; setTimeout(function(){btn.textContent='نسخ';},2000); }
-      function fallback(){
-        var t=document.createElement('textarea'); t.value=n; t.style.position='fixed'; t.style.opacity='0';
-        document.body.appendChild(t); t.select();
-        try{ document.execCommand('copy'); done(); }catch(e){}
-        document.body.removeChild(t);
-      }
-      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(n).then(done,fallback); } else { fallback(); }
-    });
-  });
-  var paySel=form.pay;
-  function payHintUpdate(){
-    var hint=document.getElementById('payHint');
-    if(!hint) return;
-    if(paySel.value==='كاش عند الاستلام'){ hint.innerHTML='بتدفع للمندوب وقت الاستلام، من غير أي تحويل.'; }
-    else if(paySel.value==='فودافون كاش'){ hint.innerHTML='التحويل على فودافون كاش <b>01006732300</b> بعد ما نأكدلك المبلغ النهائي.'; }
-    else if(paySel.value==='إنستاباي'){ hint.innerHTML='التحويل على إنستاباي بنفس الرقم <b>01006732300</b> بعد ما نأكدلك المبلغ النهائي.'; }
-    else { hint.innerHTML=''; }
-  }
-  paySel.addEventListener('change',payHintUpdate);
-  payHintUpdate();
   sync();
 })();
 </script>
+
 
 
   <section class="section section--tight">
@@ -587,7 +417,7 @@ p{margin:0}
   </section>
 
   <section class="section section--tight">
-    <div class="container"><h2>منتجات تانية</h2><div class="grid-products" style="margin-top:22px"><a class="card" href="puzzle.html"><div class="card__body"><h3>بازل مطبوع</h3><p>بازل بصورة طفلك واسمه، وقطعه كبيرة على إيد الطفل.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="mug.html"><div class="card__body"><h3>ماج مطبوع</h3><p>ماج أبيض بصورة طفلك واسمه، يشرب فيه كل يوم.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="bottle.html"><div class="card__body"><h3>فلاسك مطبوع</h3><p>فلاسك بصورة طفلك واسمه، ياخده المدرسة أو النادي.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="jojo.html"><div class="card__body"><h3>قصة جوجو في التلوين</h3><p>غلاف ملوّن + ١٢ صفحة تلوين، كل صفحة مشهد وجملة بالفصحى.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="story.html"><div class="card__body"><h3>قصة جوجو – نسخة ملونة للقراءة</h3><p>قصة ملوّنة الطفل يقراها، كل صفحة مشهد وجملة بالفصحى.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a></div></div>
+    <div class="container"><h2>منتجات تانية</h2><div class="grid-products" style="margin-top:22px"><a class="card" href="puzzle.html"><div class="card__body"><h3>بازل مطبوع</h3><p>بازل بصورة طفلك واسمه، وقطعه كبيرة على إيد الطفل.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="mug.html"><div class="card__body"><h3>ماج مطبوع</h3><p>ماج أبيض بصورة طفلك واسمه، يشرب فيه كل يوم.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="bottle.html"><div class="card__body"><h3>فلاسك مطبوع</h3><p>فلاسك بصورة طفلك واسمه، ياخده المدرسة أو النادي.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="jojo.html"><div class="card__body"><h3>قصة جوجو في التلوين</h3><p>غلاف ملوّن + ١٢ صفحة تلوين، كل صفحة مشهد وجملة بالفصحى.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="story.html"><div class="card__body"><h3>قصة جوجو</h3><p>قصة مطبوعة الطفل يقراها، كل صفحة مشهد وجملة بالفصحى.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a></div></div>
   </section>
 
   <section class="section section--tight">
@@ -604,7 +434,7 @@ p{margin:0}
       </div>
       <div>
         <h4>المنتجات</h4>
-        <ul><li><a href="book.html">كتاب تلوين مطبوع</a></li><li><a href="puzzle.html">بازل مطبوع</a></li><li><a href="mug.html">ماج مطبوع</a></li><li><a href="bottle.html">فلاسك مطبوع</a></li><li><a href="jojo.html">قصة جوجو في التلوين</a></li><li><a href="story.html">قصة جوجو – نسخة ملونة للقراءة</a></li></ul>
+        <ul><li><a href="book.html">كتاب تلوين مطبوع</a></li><li><a href="puzzle.html">بازل مطبوع</a></li><li><a href="mug.html">ماج مطبوع</a></li><li><a href="bottle.html">فلاسك مطبوع</a></li><li><a href="jojo.html">قصة جوجو في التلوين</a></li><li><a href="story.html">قصة جوجو</a></li></ul>
       </div>
       <div>
         <h4>تواصل</h4>
@@ -622,6 +452,40 @@ p{margin:0}
     </div>
   </div>
 </footer>
-<div class="sticky-cta"><a class="btn btn--accent" href="#order">اطلب دلوقتي</a></div>
+<div class="sticky-cta"><a class="btn btn--ghost" href="cart.html" style="flex:0 0 auto;padding:14px 16px">السلة <span class="cartbadge" data-cart-count hidden style="position:static;margin-inline-start:6px">0</span></a><a class="btn btn--accent" href="#order">اطلب دلوقتي</a></div>
+
+<script>
+(function(){
+  var KEY='aa_cart_v1';
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function write(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} render(); }
+  function count(c){ return (c||read()).reduce(function(s,i){ return s+(i.qty||1); },0); }
+  function render(){
+    var c=read(), n=count(c);
+    [].slice.call(document.querySelectorAll('[data-cart-count]')).forEach(function(el){ el.textContent=n; el.hidden=(n===0); });
+    document.dispatchEvent(new CustomEvent('cart:change',{detail:c}));
+  }
+  function toast(msg){
+    var t=document.getElementById('toast');
+    if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; t.innerHTML='<span></span>'; document.body.appendChild(t); }
+    t.firstChild.textContent=msg; t.classList.add('on');
+    clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('on'); },2200);
+  }
+  window.AACart={
+    read:read, render:render, count:count, toast:toast,
+    add:function(item){
+      var c=read();
+      var i=-1;
+      for(var k=0;k<c.length;k++){ if(c[k].slug===item.slug && c[k].child===item.child && c[k].image===item.image){ i=k; break; } }
+      if(i>-1){ c[i].qty=Math.min(20,(c[i].qty||1)+(item.qty||1)); } else { c.push(item); }
+      write(c);
+    },
+    setQty:function(idx,q){ var c=read(); c[idx].qty=Math.max(1,Math.min(20,q)); write(c); },
+    remove:function(idx){ var c=read(); c.splice(idx,1); write(c); },
+    clear:function(){ write([]); }
+  };
+  if(document.readyState!=='loading'){ render(); } else { document.addEventListener('DOMContentLoaded',render); }
+})();
+</script>
 </body>
 </html>
