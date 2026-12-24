@@ -5,292 +5,621 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فلاسك مطبوع — عالم الأطفال</title>
 <meta name="description" content="فلاسك مطبوع بصورة طفلك واسمه، ياخده معاه المدرسة أو النادي.">
+<meta name="theme-color" content="#1B2430">
 <style>
-*{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+:root{
+ --ink:#1B2430; --ink-2:#5A6572; --ink-3:#8A94A1;
+ --paper:#FFFFFF; --sand:#F8F5F0; --line:#E8E2D9;
+ --brand:#2E6F63; --brand-2:#3E8B7C; --accent:#F2B23C; --accent-soft:#FFF3D8;
+ --r:16px; --r-lg:22px;
+ --shadow-sm:0 1px 2px rgba(27,36,48,.06),0 2px 8px rgba(27,36,48,.05);
+ --shadow:0 4px 12px rgba(27,36,48,.07),0 14px 34px rgba(27,36,48,.08);
+ --max:1160px;
+}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:#FFF9EE;color:#26324A;font-family:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;font-size:17px;line-height:1.8}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
-a{color:inherit}
-.wrap{width:min(1000px,92vw);margin:0 auto}
-header.top{position:sticky;top:0;z-index:20;background:rgba(255,249,238,.96);border-bottom:2px solid #EADFCB}
-header.top .wrap{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;text-decoration:none}
-.brand svg{width:22px;height:30px;flex:0 0 auto}
-nav.menu{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
-nav.menu a{padding:7px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:2px solid transparent}
-nav.menu a:hover,nav.menu a[aria-current]{background:#fff;border-color:#EADFCB}
-h1,h2,h3{font-weight:800;line-height:1.3;margin:0}
-h1{font-size:clamp(26px,6vw,40px)}
-h2{font-size:clamp(22px,4.6vw,30px)}
-section{padding:26px 0}
-.badge{display:inline-block;background:#fff;border:2px solid #EADFCB;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700}
-.lead{color:#54617B;font-size:17px;margin:10px 0 0}
-.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;background:#FFC93C;color:#26324A;border:3px solid #26324A;border-radius:999px;padding:12px 22px;font-weight:800;text-decoration:none;box-shadow:0 5px 0 rgba(38,50,74,.15)}
-.btn.ghost{background:#fff}
-.btn.mint{background:#3FD1A0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}}
-.card{background:#fff;border:2px solid #26324A;border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.card .name{padding:12px 12px 2px;font-weight:800;font-size:16px}
-.card .price{padding:0 12px 14px;color:#54617B;font-size:14px}
-.facts{background:#fff;border:2px solid #EADFCB;border-radius:16px;padding:6px 16px;margin-top:14px}
-.facts div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #EADFCB}
-.facts div:last-child{border-bottom:0}
-.facts span:first-child{color:#54617B}
-.facts span:last-child{font-weight:700}
-ul.inside{background:#fff;border:2px solid #EADFCB;border-radius:16px;padding:14px 34px 14px 16px;margin:14px 0 0}
-ul.inside li{margin:6px 0}
-.note{background:#F4F8FF;border:2px dashed #9DB8E8;border-radius:16px;padding:14px 18px;margin-top:16px}
-.warn{background:#FFF1F1;border:2px dashed #E8A0A0;border-radius:16px;padding:14px 18px;margin-top:16px}
-.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}
-.steps li{counter-increment:s;background:#fff;border:2px solid #EADFCB;border-radius:14px;padding:12px 16px;margin:10px 0}
-.steps li::before{content:counter(s);display:inline-flex;width:26px;height:26px;border-radius:50%;background:#FFC93C;font-weight:800;align-items:center;justify-content:center;margin-inline-end:10px}
-.big{background:#fff;border:3px solid #26324A;border-radius:24px;overflow:hidden}
-.big img{width:100%;max-height:60vh;object-fit:contain;background:#FFF9EE}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.strip img{width:100%;border-radius:14px;border:2px solid #EADBCB}
-footer{margin-top:20px;border-top:2px solid #EADFCB;padding:20px 0 30px;color:#54617B;font-size:14px}
-footer a{color:inherit}
-.crumb{font-size:15px;color:#54617B;padding-top:14px}
-@media(max-width:640px){
- header.top .wrap{flex-wrap:nowrap;gap:6px}
- .brand{font-size:16px;flex:0 0 auto}
- nav.menu{flex-wrap:nowrap;overflow-x:auto;gap:2px}
- nav.menu a{padding:6px 8px;font-size:13px;white-space:nowrap}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.28;letter-spacing:-.01em;font-weight:800}
+h1{font-size:clamp(28px,4.6vw,52px)}
+h2{font-size:clamp(22px,3.2vw,34px)}
+h3{font-size:clamp(17px,2vw,20px)}
+p{margin:0}
+.container{width:min(var(--max),100% - 40px);margin-inline:auto}
+.section{padding:clamp(40px,6vw,80px) 0}
+.section--tight{padding:clamp(28px,4vw,48px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:#7A5510;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;white-space:nowrap}
+.eyebrow svg{width:15px;height:15px;flex:0 0 auto}
+.lead{color:var(--ink-2);font-size:clamp(15px,1.6vw,18px)}
+.muted{color:var(--ink-2);font-size:14px}
+.center{text-align:center}
+.ph{background-size:cover;background-position:center;background-repeat:no-repeat;background-color:var(--sand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 24px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:var(--brand);color:#fff;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;box-shadow:var(--shadow-sm)}
+.btn:hover{background:var(--brand-2);transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn--accent{background:var(--accent);color:#3B2A05}
+.btn--accent:hover{background:#E9A62B}
+.btn--ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn--ghost:hover{background:var(--sand);border-color:#D9D2C7}
+.btn--lg{padding:16px 30px;font-size:16px}
+.btn--block{width:100%}
+/* top bar */
+.topbar{background:var(--ink);color:#F3EFE7;font-size:13px}
+.topbar .container{display:flex;justify-content:center;align-items:center;gap:10px;min-height:40px;text-align:center;flex-wrap:wrap}
+.topbar strong{color:#fff}
+/* header */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.header .container{display:flex;align-items:center;gap:20px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;flex:0 0 auto}
+.brand svg{width:22px;height:30px}
+.nav{display:flex;gap:4px;margin-inline-start:auto;align-items:center}
+.nav a{padding:8px 12px;border-radius:10px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.nav a:hover{background:var(--sand);color:var(--ink)}
+.nav a[aria-current]{color:var(--ink);background:var(--sand)}
+.header .btn{padding:11px 18px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(180deg,#FBF8F3 0%,#FFFFFF 100%);border-bottom:1px solid var(--line);overflow:hidden}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(32px,5vw,72px) 0}
+.hero h1{margin:14px 0 14px}
+.hero .lead{max-width:52ch}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--ink-2);font-weight:600}
+.chip svg{width:15px;height:15px;flex:0 0 auto;color:var(--brand)}
+.hero__art{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+.hero__art figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--sand);box-shadow:var(--shadow-sm)}
+.hero__art img,.hero__art .ph{width:100%;aspect-ratio:1/1}
+
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;box-shadow:var(--shadow-sm)}
+.step__n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:#7A5510;font-weight:800;margin-bottom:12px}
+.step h3{margin-bottom:6px}
+.step p{color:var(--ink-2);font-size:14.5px}
+/* products */
+.grid-products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D9D2C7}
+.card__media{position:relative;background:var(--sand)}
+.card__media img,.card__media .ph{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card__body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card__body h3{font-size:17px}
+.card__body p{color:var(--ink-2);font-size:14px;line-height:1.65}
+.card__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px}
+.price{font-size:13px;font-weight:700;color:var(--ink-2);background:var(--sand);border-radius:999px;padding:5px 12px}
+.card__link{font-size:14px;font-weight:800;color:var(--brand)}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.trust__item{display:flex;gap:12px;align-items:flex-start;background:var(--sand);border-radius:var(--r);padding:18px}
+.trust__item svg{width:22px;height:22px;flex:0 0 auto;color:var(--brand);margin-top:2px}
+.trust__item strong{display:block;font-size:14.5px}
+.trust__item span{font-size:13px;color:var(--ink-2);line-height:1.6}
+/* faq */
+.faq{max-width:820px;margin:26px auto 0}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px}
+.faq details[open]{box-shadow:var(--shadow-sm)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--brand);font-weight:800;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 0 16px;color:var(--ink-2);font-size:14.5px}
+/* product page */
+.crumbs{font-size:13.5px;color:var(--ink-3);padding:18px 0 0}
+.crumbs a{color:var(--ink-2)}
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px);align-items:start;padding:clamp(18px,3vw,36px) 0 clamp(30px,4vw,52px)}
+.pdp__media{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--sand);box-shadow:var(--shadow-sm)}
+.pdp__media img,.pdp__media .ph{width:100%;aspect-ratio:4/3}
+.pdp__info h1{margin-bottom:10px}
+.pdp__price{display:flex;align-items:center;gap:10px;margin:18px 0 0}
+.pdp__price b{font-size:18px}
+.facts{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts span:first-child{color:var(--ink-2)}
+.facts span:last-child{font-weight:700;text-align:left}
+.pdp__cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.bullets{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.bullets li{position:relative;padding-inline-start:28px;color:var(--ink-2);font-size:15px}
+.bullets li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:16px;height:16px;border-radius:50%;background:var(--accent-soft);border:2px solid var(--accent)}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.pages figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pages img{width:100%;height:auto}
+.pages .ph{width:100%;aspect-ratio:3/4}
+.pages figcaption{padding:10px 12px 14px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.option{background:var(--sand);border-radius:var(--r);padding:20px}
+.option h3{font-size:16px;margin-bottom:6px}
+.option p{color:var(--ink-2);font-size:14px}
+.note{background:#F3F8F6;border:1px solid #CFE3DD;border-radius:14px;padding:16px 18px;margin-top:22px;font-size:14.5px;color:#245C51}
+.note strong{color:#1C4A41}
+/* footer */
+.footer{background:var(--ink);color:#D9D3C8;margin-top:clamp(30px,5vw,70px);padding:clamp(36px,5vw,60px) 0 24px}
+.footer a{color:#EFE9DE}
+.footer a:hover{color:#fff;text-decoration:underline}
+.footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.footer h4{color:#fff;font-size:15px;margin-bottom:12px}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.footer__bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#A9A296}
+.brand--footer{color:#fff;font-size:18px;margin-bottom:10px}
+/* sticky mobile cta */
+.sticky-cta{position:fixed;inset-inline:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(27,36,48,.08)}
+.sticky-cta .btn{flex:1}
+
+/* ---------- order wizard ---------- */
+.ord{padding:46px 0 54px;background:linear-gradient(180deg,#FFFFFF 0%,var(--sand) 100%);border-top:1px solid var(--line)}
+.ord__grid{display:grid;grid-template-columns:1fr 336px;gap:22px;align-items:start}
+.ord__card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px;box-shadow:var(--shadow)}
+.ord__summary{position:sticky;top:84px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm)}
+.ord__summary h3{font-size:17px;margin-bottom:14px}
+.ord__prod{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ord__thumb{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--sand);flex:0 0 auto}
+.ord__thumb img,.ord__thumb .ph{width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
+.ord__prod strong{display:block;font-size:14.5px;line-height:1.35}
+.ord__prod span{font-size:12.5px;color:var(--ink-2);font-weight:700}
+.ord__lines{list-style:none;margin:14px 0 0;padding:0}
+.ord__lines li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.ord__lines li:last-child{border:0}
+.ord__lines span{color:var(--ink-2)}
+.ord__lines b{font-weight:800;text-align:end}
+.ord__hint{font-size:12.5px;color:var(--ink-2);margin-top:12px;line-height:1.6}
+.wiz__bar{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px;padding:0;counter-reset:w}
+.wiz__bar li{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;color:#8A939F}
+.wiz__bar li:last-child{justify-content:flex-start}
+.wiz__n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--sand);border:1.5px solid var(--line);font-size:13px;flex:0 0 auto;transition:.2s}
+.wiz__bar li.is-on{color:var(--ink)}
+.wiz__bar li.is-on .wiz__n{background:var(--brand);border-color:var(--brand);color:#fff}
+.wiz__bar li.is-done{color:var(--brand);cursor:pointer}
+.wiz__bar li.is-done .wiz__n{background:#EAF3F0;border-color:#BEDAD3;color:var(--brand);font-size:15px}
+.wiz__prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.wiz__prog span{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .28s ease}
+.wiz__count{font-size:12.5px;color:var(--ink-2);margin-bottom:18px}
+.wstep{display:none}
+.wstep.is-on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.wiz__ttl{font-size:16.5px;margin-bottom:14px}
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(46,111,99,.14)}
+.field textarea{min-height:78px;resize:vertical}
+.field--err input,.field--err select{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.1)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;background:#fff}
+.pill.on{border-color:var(--brand);background:#EAF3F0;color:var(--brand)}
+.pill input{accent-color:var(--brand)}
+.review{background:var(--sand);border-radius:var(--r);padding:16px 18px;margin:4px 0 16px}
+.review h4{font-size:14px;margin-bottom:10px}
+.review dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;font-size:13.5px}
+.review dt{color:var(--ink-2)}
+.review dd{margin:0;font-weight:800;text-align:end}
+.wiz__nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.wiz__nav .btn{flex:1;min-width:140px}
+.wiz__nav .btn[hidden]{display:none}
+.wiz__err{background:#FDF1EF;border:1px solid #F2C9C2;color:#9E2F22;border-radius:12px;padding:11px 14px;font-size:13.5px;margin-top:12px}
+.wiz__fine{font-size:12.5px;color:var(--ink-2);margin-top:12px;line-height:1.6}
+.wiz__fine a{color:var(--brand);font-weight:700}
+.ord__ok{text-align:center}
+.ok__badge{width:56px;height:56px;border-radius:50%;background:#EAF3F0;color:var(--brand);display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin-bottom:10px}
+.ord__ok h3{font-size:20px}
+.ok__no{font-size:22px;font-weight:800;letter-spacing:.5px;color:var(--brand);margin:4px 0 16px}
+.ok__box{text-align:start;background:var(--sand);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.ok__box h4{font-size:14.5px;margin-bottom:8px}
+.ok__box p{font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.ord__ok ol{text-align:start;margin:0 0 14px;padding-inline-start:20px;font-size:13.5px;color:var(--ink-2);line-height:1.8}
+.payrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1.5px dashed #BEDAD3;border-radius:12px;padding:10px 14px;margin:8px 0 10px}
+.payrow span{font-size:12.5px;color:var(--ink-2);font-weight:700}
+.payrow b{font-size:19px;letter-spacing:1px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
+.copy{border:1px solid var(--line);background:var(--sand);border-radius:9px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink)}
+.copy:hover{background:#EAF3F0;border-color:#BEDAD3;color:var(--brand)}
+.payalt{font-size:13px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.paynote{display:flex;gap:10px;background:#F3F8F6;border:1px solid #CFE3DD;border-radius:12px;padding:12px 14px;font-size:13px;color:#245C51;line-height:1.6;margin-bottom:14px}
+@media(max-width:980px){
+ .ord__grid{grid-template-columns:1fr}
+ .ord__summary{position:static;order:2}
+ .wiz__bar li{flex-direction:column;align-items:flex-start;gap:6px;font-size:12.5px}
+}
+@media(max-width:520px){.row2{grid-template-columns:1fr}
+ .payrow{flex-wrap:nowrap;gap:8px;padding:9px 12px}
+ .payrow b{font-size:16px;letter-spacing:.5px}
+ .payrow span{font-size:11.5px}
+ .copy{padding:5px 10px;font-size:12px}
+ .ok__no{font-size:19px}
 }
 
-/* ===== فورم الطلب ===== */
-.ord{margin-top:8px}
-.ord .ord-card{background:#fff;border:2px solid #EADFCB;border-radius:18px;padding:20px 18px;box-shadow:0 6px 24px rgba(38,50,74,.06)}
-.ord h2{margin:0 0 6px;font-size:24px}
-.ord .ord-sub{margin:0 0 16px;color:#54617B;font-size:15px}
-.ord .field{display:block;margin-bottom:14px}
-.ord .field > span{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
-.ord input[type=text],.ord input[type=tel],.ord select,.ord textarea{
- width:100%;padding:12px 14px;border:2px solid #EADFCB;border-radius:12px;background:#FFFDF7;
- font-family:inherit;font-size:16px;color:#26324A;outline:none}
-.ord input:focus,.ord select:focus,.ord textarea:focus{border-color:#73a89a;background:#fff}
-.ord textarea{resize:vertical;min-height:74px}
-.ord .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.ord .row2{grid-template-columns:1fr}}
-.ord fieldset{border:0;padding:0;margin:0 0 14px}
-.ord legend{font-size:15px;font-weight:600;margin-bottom:6px;padding:0}
-.ord .pills{display:flex;gap:10px;flex-wrap:wrap}
-.ord .pill{display:flex;align-items:center;gap:8px;border:2px solid #EADFCB;border-radius:999px;
- padding:9px 16px;background:#FFFDF7;cursor:pointer;font-size:15px}
-.ord .pill input{accent-color:#73a89a;width:18px;height:18px;margin:0}
-.ord .pill.on{border-color:#73a89a;background:#EFF7F4}
-.ord input.hp{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap;border:0!important;opacity:0}
-.ord .ord-btn{width:100%;padding:15px;border:0;border-radius:14px;background:#73a89a;color:#fff;
- font-family:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(115,168,154,.35)}
-.ord .ord-btn:disabled{opacity:.65;cursor:default}
-.ord .ord-note{font-size:13.5px;color:#54617B;margin:10px 0 0;text-align:center}
-.ord .ord-err{background:#FDECEA;border:1px solid #F3B8AF;color:#8A2B1E;border-radius:12px;
- padding:10px 14px;font-size:14.5px;margin:12px 0 0}
-.ord .ord-err a{font-weight:700;text-decoration:underline}
-.ord .ord-ok{background:#EFF7F4;border:2px solid #BFDED4;border-radius:18px;padding:22px 18px;text-align:center}
-.ord .ord-ok h3{margin:0 0 6px;font-size:22px;color:#2C6A58}
-.ord .ord-no{font-size:26px;font-weight:800;letter-spacing:1px;color:#26324A;margin:6px 0 14px;direction:ltr}
-.ord .ord-steps{text-align:right;background:#fff;border:1px solid #EADFCB;border-radius:14px;padding:14px 16px;margin-top:12px}
-.ord .ord-steps li{margin-bottom:8px}
-.ord .ord-steps li:last-child{margin-bottom:0}
-.social{display:flex;gap:8px;align-items:center;margin-inline-start:6px}
-.social a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #EADFCB;background:#fff;text-decoration:none;flex:0 0 auto}
-.social a svg{width:21px;height:21px;display:block}
-.social a.wa{color:#25D366}
-.social a.tg{color:#229ED9}
-.social a:hover{border-color:currentColor}
-.ord .ord-tg{text-align:center;font-size:15px;margin:12px 0 0;color:#54617B}
-.ord .ord-tg a{font-weight:700;color:#1F8FC4;text-decoration:none}
-
-</style>
+/* responsive */
+@media(max-width:980px){
+ .grid-products{grid-template-columns:repeat(2,1fr)}
+ .trust{grid-template-columns:repeat(2,1fr)}
+ .footer__grid{grid-template-columns:1fr 1fr}
+ .pdp{grid-template-columns:1fr}
+ .pages{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .nav{display:none}
+ .header .btn{display:none}
+ .header .container{min-height:58px;gap:10px}
+ .hero__grid{grid-template-columns:1fr;padding:26px 0 34px}
+ .hero__art{order:2;grid-template-columns:1fr 1fr}
+ .hero__art figure:first-child{grid-row:auto}
+ .hero__art figure:first-child img{aspect-ratio:1/1}
+ .steps{grid-template-columns:1fr}
+ .options{grid-template-columns:1fr}
+ .sticky-cta{display:flex}
+ body{padding-bottom:74px}
+ .card__body{padding:14px}
+ .footer__grid{grid-template-columns:1fr}
+ .section{padding:36px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ph--bottle{background-image:url("data:image/jpeg;base64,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")}</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><svg viewBox='0 0 32 44' aria-hidden='true'><path d='M16 1c8.3 0 14 6 14 14 0 8.6-8.6 16.3-11.6 19h-4.8C10.6 31.3 2 23.6 2 15 2 7 7.7 1 16 1z' fill='#73a89a'/><ellipse cx='11' cy='12' rx='2.6' ry='3.6' fill='#fff' opacity='.65'/><path d='M16 34c0 4 3 5 3 8' fill='none' stroke='#26324A' stroke-width='1.4' stroke-linecap='round'/></svg><span>عالم الأطفال</span></a>
-    <nav class="menu">
-      <a href="index.html" aria-current="page">المنتجات</a>
-      <a href="stories.html">حكاياتنا</a>
-      <a href="order.html">اطلب</a>
-      <a href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.">واتساب</a>
-    <div class="social">
-      <a class="wa" href="https://wa.me/201006732300" target="_blank" rel="noopener" aria-label="اطلب على واتساب" title="واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.465 3.488"/></svg></a>
-      <a class="tg" href="https://t.me/alam_alatfal_bot" target="_blank" rel="noopener" aria-label="اطلب على تليجرام" title="تليجرام"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-    </div>
-    </nav>
+<div class="topbar"><div class="container"><span>منتجات مخصصة باسم طفلك وصورته</span><span>•</span><span><strong>الطلب من الموقع في ٣ خطوات</strong> — كاش عند الاستلام أو تحويل</span></div></div>
+<header class="header">
+  <div class="container">
+    <a class="brand" href="index.html"><svg viewBox='0 0 32 44' aria-hidden='true'><path d='M16 1c8.3 0 14 6 14 14 0 8.6-8.6 16.3-11.6 19h-4.8C10.6 31.3 2 23.6 2 15 2 7 7.7 1 16 1z' fill='#2E6F63'/><ellipse cx='11' cy='12' rx='2.6' ry='3.6' fill='#fff' opacity='.7'/><path d='M16 34c0 4 3 5 3 8' fill='none' stroke='#1B2430' stroke-width='1.4' stroke-linecap='round'/></svg><span>عالم الأطفال</span></a>
+    <nav class="nav"><a href="index.html" aria-current="page">المنتجات</a><a href="stories.html">حكاياتنا</a></nav>
+    <a class="btn" href="#order">اطلب دلوقتي</a>
   </div>
 </header>
 
-<main class="wrap">
-  <p class="crumb"><a href="index.html">كل المنتجات</a></p>
-  <section>
-    <span class="badge">منتج مطبوع</span>
-    <h1 style="margin-top:10px">فلاسك مطبوع</h1>
-    <p class="lead">فلاسك مطبوع بصورة طفلك واسمه، ياخده معاه المدرسة أو النادي.</p>
-  </section>
-  <section style="padding-top:0">
-    <div class="big"><img src="data:image/jpeg;base64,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" alt="فلاسك أطفال بلون النعناع، مطبوع عليه رسمة كرتون لطفلة"></div>
-  </section>
-  <section>
-    <h2>التفاصيل</h2>
-    <div class="facts"><div><span>السعر</span><span>يُعلن قريبًا</span></div><div><span>المقاس</span><span>يتأكد مع الطلب على واتساب</span></div><div><span>الاسم</span><span>مطبوع على الفلاسك</span></div><div><span>الصورة</span><span>رسمة كرتون أو صورة حقيقية</span></div></div>
-  </section>
-  <section>
-    <h2>إيه اللي جواه</h2>
-    <ul class="inside"><li>صورة الطفل مطبوعة على الفلاسك.</li><li>الاسم مطبوع مع الصورة.</li><li>غطا بفتحة شرب سهلة على الطفل.</li></ul>
-  </section>
-  <section>
-    <h2>شكل الصورة</h2>
-    <h3 style="font-size:19px;margin-top:10px">رسمة كرتون</h3>
-    <p class="lead">بنحوّل صورة الطفل لرسمة بنفس ستايل الحكاية.</p>
-    <h3 style="font-size:19px;margin-top:14px">صورة حقيقية</h3>
-    <p class="lead">بنستخدم صورة الطفل زي ما هي، من غير تحويل.</p>
-    <p class="lead">في الحالتين الاسم مطبوع على المنتج، والاختيار بيتم وقت الطلب على واتساب.</p>
-    <div class="note"><strong>الصورة تتبعت على واتساب:</strong> بعد الطلب ابعت صورة الطفل على واتساب، وقول تحبها رسمة كرتون ولا صورة حقيقية.</div>
-  </section>
-  <section>
-    <h2>الطلب</h2>
-    <ol class="steps">
-      <li>اضغط زرار الطلب، ورسالة واتساب جاهزة.</li>
-      <li>ابعت اسم الطفل وصورته، واختار كرتون ولا صورة حقيقية.</li>
-      <li>نبعت لك التصميم تشوفه قبل الطباعة، وتطلب أي تعديل.</li>
-      <li>بعد موافقتك نجهّز الطلب.</li>
-    </ol>
-    <p style="margin-top:16px"><a class="btn mint" href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D9%81%D9%84%D8%A7%D8%B3%D9%83+%D9%85%D8%B7%D8%A8%D9%88%D8%B9+%D8%A8%D8%A7%D8%B3%D9%85+%D8%B7%D9%81%D9%84%D9%8A+%D9%88%D8%B5%D9%88%D8%B1%D8%AA%D9%87.">اطلب على واتساب</a></p>
-    <div class="warn"><strong>السعر والشحن:</strong> بيتبقوا واضحين على واتساب قبل تأكيد الطلب. مفيش دفع أونلاين على الموقع.</div>
+<main>
+  <div class="container"><div class="crumbs"><a href="index.html">المنتجات</a> / فلاسك مطبوع</div></div>
+  <section class="container pdp">
+    <div class="pdp__media"><div class="ph ph--bottle " role="img" aria-label="فلاسك أطفال بلون النعناع، مطبوع عليه رسمة كرتون لطفلة"></div></div>
+    <div class="pdp__info">
+      <h1>فلاسك مطبوع</h1>
+      <p class="lead" style="margin-top:10px">فلاسك مطبوع بصورة طفلك واسمه، ياخده معاه المدرسة أو النادي.</p>
+      <div class="pdp__price"><span class="price">السعر: يُعلن قريبًا</span></div>
+      <ul class="facts"><li><span>السعر</span><span>يُعلن قريبًا</span></li><li><span>المقاس</span><span>يتأكد مع الطلب</span></li><li><span>الاسم</span><span>مطبوع على الفلاسك</span></li><li><span>الصورة</span><span>رسمة كرتون أو صورة حقيقية</span></li></ul>
+      <div class="pdp__cta">
+        <a class="btn btn--lg" href="#order">اطلب دلوقتي</a>
+        <a class="btn btn--ghost btn--lg" href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.">اسأل الأول</a>
+      </div>
+      <div class="note"><strong>الصورة بعد الطلب:</strong> بعد ما تأكد الطلب، بنطلب منك صورة الطفل، وتختار رسمة كرتون أو صورة حقيقية.</div>
+    </div>
   </section>
 
-<section id="order" class="ord">
-  <div class="ord-card">
-    <h2>اطلب من هنا</h2>
-    <p class="ord-sub">اكتب بياناتك، وهنرد عليك على واتساب ونأكد السعر والشحن قبل التنفيذ.</p>
-    <form id="orderForm" novalidate autocomplete="on">
-      <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="row2">
-        <label class="field"><span>اسم العميل</span><input type="text" name="name" required maxlength="60" placeholder="اسمك"></label>
-        <label class="field"><span>رقم الموبايل / واتساب</span><input type="tel" name="phone" required inputmode="numeric" maxlength="20" placeholder="01xxxxxxxxx"></label>
-      </div>
-      <div class="row2">
-        <label class="field"><span>المحافظة</span><select name="gov" required><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="الدقهلية">الدقهلية</option><option value="الشرقية">الشرقية</option><option value="المنوفية">المنوفية</option><option value="القليوبية">القليوبية</option><option value="البحيرة">البحيرة</option><option value="الغربية">الغربية</option><option value="بورسعيد">بورسعيد</option><option value="دمياط">دمياط</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="كفر الشيخ">كفر الشيخ</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option></select></label>
-        <label class="field"><span>اسم الطفل</span><input type="text" name="child" required maxlength="40" placeholder="اسم الطفل"></label>
-      </div>
-      <input type="hidden" name="product" value="فلاسك مطبوع">
-      <fieldset>
-        <legend>خيار الصورة</legend>
-        <div class="pills">
-          <label class="pill on"><input type="radio" name="image" value="كرتون" checked> رسمة كرتون</label>
-          <label class="pill"><input type="radio" name="image" value="حقيقي"> صورة حقيقية</label>
+  <section class="ord" id="order">
+  <div class="container ord__grid">
+    <div class="ord__card">
+      <h2 style="font-size:22px;margin-bottom:6px">اطلب فلاسك مطبوع</h2>
+      <p class="muted" style="font-size:14px;margin-bottom:20px">٣ خطوات بس، وكل حاجة جوه الموقع.</p>
+      <ol class="wiz__bar" id="wizBar">
+        <li data-s="1" class="is-on" aria-current="step"><span class="wiz__n">١</span><span class="wiz__t">بياناتك</span></li>
+        <li data-s="2"><span class="wiz__n">٢</span><span class="wiz__t">الطفل والتخصيص</span></li>
+        <li data-s="3"><span class="wiz__n">٣</span><span class="wiz__t">الدفع والتأكيد</span></li>
+      </ol>
+      <div class="wiz__prog"><span id="wizProg" style="width:33%"></span></div>
+      <p class="wiz__count">خطوة <b id="wizNow">١</b> من ٣</p>
+      <form id="orderForm" novalidate autocomplete="on">
+        <input class="hp" type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="product" value="فلاسك مطبوع">
+
+        <div class="wstep is-on" data-step="1">
+          <h3 class="wiz__ttl">بياناتك</h3>
+          <div class="row2">
+            <label class="field"><span>اسم العميل</span><input type="text" name="name" maxlength="60" placeholder="اسمك" autocomplete="name"></label>
+            <label class="field"><span>رقم الموبايل / واتساب</span><input type="tel" name="phone" inputmode="numeric" maxlength="20" placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+          </div>
+          <label class="field"><span>المحافظة</span><select name="gov"><option value="">اختار المحافظة</option><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="الدقهلية">الدقهلية</option><option value="الشرقية">الشرقية</option><option value="المنوفية">المنوفية</option><option value="القليوبية">القليوبية</option><option value="البحيرة">البحيرة</option><option value="الغربية">الغربية</option><option value="بورسعيد">بورسعيد</option><option value="دمياط">دمياط</option><option value="الإسماعيلية">الإسماعيلية</option><option value="السويس">السويس</option><option value="كفر الشيخ">كفر الشيخ</option><option value="الفيوم">الفيوم</option><option value="بني سويف">بني سويف</option><option value="المنيا">المنيا</option><option value="أسيوط">أسيوط</option><option value="سوهاج">سوهاج</option><option value="قنا">قنا</option><option value="الأقصر">الأقصر</option><option value="أسوان">أسوان</option><option value="البحر الأحمر">البحر الأحمر</option><option value="الوادي الجديد">الوادي الجديد</option><option value="مطروح">مطروح</option><option value="شمال سيناء">شمال سيناء</option><option value="جنوب سيناء">جنوب سيناء</option></select></label>
+          <p class="wiz__fine">بنحتاج الرقم عشان نأكد الطلب والشحن معاك.</p>
         </div>
-      </fieldset>
-      <label class="field"><span>ملاحظات (اختياري)</span><textarea name="notes" maxlength="500" placeholder="أي تفاصيل تحب تضيفها"></textarea></label>
-      <label class="field"><span>طريقة الدفع</span><select name="pay" required><option value="">اختار طريقة الدفع</option><option value="كاش عند الاستلام">كاش عند الاستلام</option><option value="فودافون كاش">فودافون كاش</option><option value="إنستاباي">إنستاباي</option><option value="تحويل بنكي">تحويل بنكي</option></select></label>
-      <button type="submit" class="ord-btn">أرسل الطلب</button>
-      <p class="ord-note">مفيش دفع أونلاين على الموقع. السعر والشحن بيتأكدوا معاك على واتساب الأول.</p>
-      <p class="ord-err" id="ordErr" hidden></p>
-    </form>
-    <div class="ord-ok" id="ordOk" hidden>
-      <h3>تم إرسال طلبك ✅</h3>
-      <p>رقم طلبك:</p>
-      <p class="ord-no" id="ordNo"></p>
-      <ol class="ord-steps" id="ordSteps"></ol>
-      <p class="ord-note">لو حابب تبعت صورة الطفل دلوقتي: <a href="https://wa.me/201006732300" target="_blank" rel="noopener"><b>واتساب 01006732300</b></a></p>
+
+        <div class="wstep" data-step="2">
+          <h3 class="wiz__ttl">الطفل والتخصيص</h3>
+          <label class="field"><span>اسم الطفل (بيتطبع على المنتج)</span><input type="text" name="child" maxlength="40" placeholder="اسم الطفل"></label>
+          <fieldset style="border:0;padding:0;margin:0 0 14px">
+            <legend style="font-size:13px;font-weight:700;margin-bottom:8px">شكل الصورة</legend>
+            <div class="pills">
+              <label class="pill on"><input type="radio" name="image" value="كرتون" checked> رسمة كرتون</label>
+              <label class="pill"><input type="radio" name="image" value="حقيقي"> صورة حقيقية</label>
+            </div>
+          </fieldset>
+          <label class="field"><span>ملاحظات (اختياري)</span><textarea name="notes" maxlength="500" placeholder="أي تفاصيل تحب تضيفها"></textarea></label>
+          <p class="wiz__fine">صورة الطفل مش مطلوبة دلوقتي — بنطلبها منك بعد تأكيد الطلب.</p>
+        </div>
+
+        <div class="wstep" data-step="3">
+          <h3 class="wiz__ttl">الدفع والتأكيد</h3>
+          <label class="field"><span>طريقة الدفع</span><select name="pay"><option value="">اختار طريقة الدفع</option><option value="إنستاباي" selected>إنستاباي</option><option value="فودافون كاش">فودافون كاش</option><option value="كاش عند الاستلام">كاش عند الاستلام</option></select></label>
+          <p class="wiz__fine" id="payHint" style="margin-top:-6px;margin-bottom:12px"></p>
+          <div class="review">
+            <h4>ملخص الطلب</h4>
+            <dl>
+              <dt>العميل</dt><dd id="rvName">—</dd>
+              <dt>الموبايل</dt><dd id="rvPhone">—</dd>
+              <dt>المحافظة</dt><dd id="rvGov">—</dd>
+              <dt>الطفل</dt><dd id="rvChild">—</dd>
+              <dt>شكل الصورة</dt><dd id="rvImage">—</dd>
+              <dt>الدفع</dt><dd id="rvPay">—</dd>
+            </dl>
+          </div>
+          <div class="paynote">السعر النهائي والشحن بيتأكدوا معاك على رقمك بعد الطلب. مفيش أي دفع على الموقع.</div>
+          <p class="wiz__fine">بالضغط على «تأكيد الطلب» إنت موافق إننا نكلمك على الرقم اللي كتبته.</p>
+        </div>
+
+        <div class="wiz__nav">
+          <button type="button" class="btn btn--ghost" id="wizPrev" hidden>السابق</button>
+          <button type="button" class="btn" id="wizNext">التالي</button>
+          <button type="submit" class="btn btn--accent" id="wizSubmit" hidden>تأكيد الطلب</button>
+        </div>
+        <p class="wiz__err" id="ordErr" hidden></p>
+        <p class="wiz__fine">عندك سؤال قبل الطلب؟ <a href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.">كلّمنا على واتساب</a> أو <a href="https://t.me/alam_alatfal_bot" target="_blank" rel="noopener">تليجرام</a>.</p>
+      </form>
+
+      <div class="ord__ok" id="ordOk" hidden>
+        <div class="ok__badge">✓</div>
+        <h3>تم استلام طلبك</h3>
+        <p class="muted" style="font-size:13.5px">احتفظ برقم الطلب ده</p>
+        <p class="ok__no" id="ordNo"></p>
+        <div class="ok__box" id="payBox">
+          <h4>الدفع</h4>
+          <p style="margin-bottom:8px">حوّل على الرقم ده:</p>
+          <div class="payrow"><span>إنستاباي</span><b>01006732300</b><button type="button" class="copy" data-num="01006732300">نسخ</button></div>
+          <div class="payrow"><span>فودافون كاش</span><b>01006732300</b><button type="button" class="copy" data-num="01006732300">نسخ</button></div>
+          <p id="payLine" style="font-size:13px">هنبعتلك المبلغ النهائي بعد تأكيد السعر والشحن، وبعدها تحوّل عليه.</p>
+          <p class="payalt">أو <b>كاش عند الاستلام</b>: بتدفع للمندوب وقت ما يوصلك، من غير أي تحويل.</p>
+        </div>
+        <div class="ok__box">
+          <h4>الخطوات الجاية</h4>
+          <ol>
+            <li>هنكلمك على الرقم اللي كتبته نأكد السعر والشحن.</li>
+            <li>بعد التأكيد بنطلب صورة الطفل لو عايز كرتون أو صورة حقيقية.</li>
+            <li>نبعتلك التصميم قبل الطباعة، وبعد موافقتك نطبع ونشحن.</li>
+          </ol>
+        </div>
+        <p class="wiz__fine">تحب تبعت صورة الطفل دلوقتي؟ <a href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.">واتساب 01006732300</a> — اختياري، مش لازم لإتمام الطلب.</p>
+        <p style="margin-top:16px"><a class="btn btn--ghost" href="index.html">رجوع للمنتجات</a></p>
+      </div>
     </div>
+
+    <aside class="ord__summary" aria-label="ملخص الطلب">
+      <h3>ملخص الطلب</h3>
+      <div class="ord__prod">
+        <div class="ord__thumb"><div class="ph ph--bottle " role="img" aria-label="فلاسك أطفال بلون النعناع، مطبوع عليه رسمة كرتون لطفلة"></div></div>
+        <div><strong>فلاسك مطبوع</strong><span>السعر: يُعلن قريبًا</span></div>
+      </div>
+      <ul class="ord__lines">
+        <li><span>الاسم على المنتج</span><b id="sumChild">—</b></li>
+        <li><span>شكل الصورة</span><b id="sumImage">رسمة كرتون</b></li>
+        <li><span>طريقة الدفع</span><b id="sumPay">—</b></li>
+        <li><span>الشحن</span><b>يتفق عليه بعد التأكيد</b></li>
+      </ul>
+      <p class="ord__hint">الطلب بيتم من الموقع في ٣ خطوات. الدفع كاش عند الاستلام أو تحويل بعد التأكيد.</p>
+    </aside>
   </div>
 </section>
 
-</main>
-
-<footer>
-  <div class="wrap">
-    <p>الطلب على واتساب على الرقم <bdi>01006732300</bdi>. مفيش دفع أونلاين على الموقع، والسعر بيتحدد قبل تأكيد الطلب.</p>
-    <p>© عالم الأطفال</p>
-  </div>
-</footer>
 
 <script>
 (function(){
-  var API = 'https://script.google.com/macros/s/AKfycbzHY_JMe1SZJFUjVIZDodTzNhXVaqQxYQU-MBiYocwqjjl6OLYvYEJOw0FN_zLSZq6g/exec';
-  var form = document.getElementById('orderForm');
-  if(!form) return;
-  var errBox = document.getElementById('ordErr');
-  var okBox = document.getElementById('ordOk');
-  var btn = form.querySelector('.ord-btn');
-  var govs = ["القاهرة", "الجيزة", "الإسكندرية", "الدقهلية", "الشرقية", "المنوفية", "القليوبية", "البحيرة", "الغربية", "بورسعيد", "دمياط", "الإسماعيلية", "السويس", "كفر الشيخ", "الفيوم", "بني سويف", "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر", "الوادي الجديد", "مطروح", "شمال سيناء", "جنوب سيناء"];
-  var pays = ["كاش عند الاستلام", "فودافون كاش", "إنستاباي", "تحويل بنكي"];
-
-  form.querySelectorAll('.pill input').forEach(function(r){
-    r.addEventListener('change', function(){
-      form.querySelectorAll('.pill').forEach(function(p){p.classList.remove('on');});
-      r.closest('.pill').classList.add('on');
-    });
-  });
+  var API='https://script.google.com/macros/s/AKfycbzHY_JMe1SZJFUjVIZDodTzNhXVaqQxYQU-MBiYocwqjjl6OLYvYEJOw0FN_zLSZq6g/exec';
+  var form=document.getElementById('orderForm'); if(!form) return;
+  var steps=[].slice.call(form.querySelectorAll('.wstep'));
+  var bar=[].slice.call(document.querySelectorAll('#wizBar li'));
+  var prev=document.getElementById('wizPrev'), next=document.getElementById('wizNext'), sub=document.getElementById('wizSubmit');
+  var errBox=document.getElementById('ordErr'), okBox=document.getElementById('ordOk');
+  var prog=document.getElementById('wizProg'), nowEl=document.getElementById('wizNow');
+  var card=document.querySelector('.ord__card');
+  var AR=['١','٢','٣'], cur=1;
 
   function phoneOk(v){
-    var s = String(v||'').replace(/[^0-9]/g,'');
-    if(s.indexOf('0020')===0) s = s.substring(4);
-    if(s.indexOf('20')===0 && s.length===12) s = '0'+s.substring(2);
-    if(s.length===10 && s.charAt(0)==='1') s = '0'+s;
-    return /^01[0125][0-9]{8}$/.test(s) ? s : '';
+    var s=String(v||'').replace(/[^0-9]/g,'');
+    if(s.indexOf('0020')===0) s=s.substring(4);
+    if(s.indexOf('20')===0 && s.length===12) s='0'+s.substring(2);
+    if(s.length===10 && s.charAt(0)==='1') s='0'+s;
+    return /^01[0125][0-9]{8}$/.test(s)?s:'';
   }
-  function showErr(msg){
-    errBox.hidden = false;
-    errBox.innerHTML = msg;
-    btn.disabled = false;
-    btn.textContent = 'أرسل الطلب';
-  }
-  form.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    errBox.hidden = true;
-    var d = {
-      name: form.name.value.trim(),
-      phone: form.phone.value.trim(),
-      gov: form.gov.value,
-      child: form.child.value.trim(),
-      product: form.product.value,
-      image: (form.querySelector('input[name=image]:checked')||{}).value || '',
-      notes: form.notes.value.trim(),
-      pay: form.pay.value,
-      hp: form.hp.value,
-      page: location.pathname
-    };
-    if(d.name.length < 2) return showErr('اكتب اسم العميل.');
-    if(!phoneOk(d.phone)) return showErr('رقم الموبايل مش صحيح. اكتبه 11 رقم زي 01xxxxxxxxx.');
-    if(!d.gov) return showErr('اختار المحافظة.');
-    if(!d.child) return showErr('اكتب اسم الطفل.');
-    if(!d.product) return showErr('اختار المنتج.');
-    if(!d.pay) return showErr('اختار طريقة الدفع.');
-    d.phone = phoneOk(d.phone);
+  function showErr(m){ errBox.hidden=false; errBox.textContent=m; }
+  function hideErr(){ errBox.hidden=true; }
 
-    btn.disabled = true;
-    btn.textContent = 'بيتبعت...';
-    fetch(API, {
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify(d)
-    }).then(function(r){ return r.json(); }).then(function(j){
-      if(j && j.ok && j.order){
-        form.hidden = true;
-        okBox.hidden = false;
-        document.getElementById('ordNo').textContent = j.order;
-        var steps = [
-          'هنكلمك على واتساب من الرقم <b>01006732300</b> نأكد السعر والشحن.',
-          'بعد التأكيد ابعت صورة الطفل على نفس رقم الواتساب (لو اخترت صورة حقيقية أو كرتون).',
-          'الدفع: <b>' + d.pay + '</b> — ' + (d.pay === 'كاش عند الاستلام' ? 'بتدفع عند الاستلام.' : 'هنبعتلك تفاصيل التحويل على واتساب بعد تأكيد الطلب.'),
-          'من غير تأكيد على واتساب الطلب مش نهائي.'
-        ];
-        document.getElementById('ordSteps').innerHTML = steps.map(function(s){return '<li>'+s+'</li>';}).join('');
-        okBox.scrollIntoView({behavior:'smooth', block:'center'});
-      } else {
-        showErr('مش عرفنا نسجل الطلب. جرب تاني، أو ابعتلنا على <a href="https://wa.me/201006732300" target="_blank" rel="noopener">واتساب 01006732300</a>.');
-      }
-    }).catch(function(){
-      showErr('النت قطع. جرب تاني، أو ابعتلنا على <a href="https://wa.me/201006732300" target="_blank" rel="noopener">واتساب 01006732300</a>.');
+  function sync(){
+    var img=(form.querySelector('input[name=image]:checked')||{}).value||'رسمة كرتون';
+    var child=form.child.value.trim()||'—';
+    var pay=form.pay.value||'—';
+    document.getElementById('sumChild').textContent=child;
+    document.getElementById('sumImage').textContent=img;
+    document.getElementById('sumPay').textContent=pay;
+    document.getElementById('rvName').textContent=form.name.value.trim()||'—';
+    document.getElementById('rvPhone').textContent=form.phone.value.trim()||'—';
+    document.getElementById('rvGov').textContent=form.gov.value||'—';
+    document.getElementById('rvChild').textContent=child;
+    document.getElementById('rvImage').textContent=img;
+    document.getElementById('rvPay').textContent=pay;
+  }
+  function setStep(n){
+    cur=n;
+    steps.forEach(function(s){ s.classList.toggle('is-on',+s.getAttribute('data-step')===n); });
+    bar.forEach(function(li){
+      var k=+li.getAttribute('data-s');
+      li.classList.toggle('is-on',k===n);
+      li.classList.toggle('is-done',k<n);
+      li.querySelector('.wiz__n').textContent = k<n?'✓':AR[k-1];
+      li.setAttribute('aria-current', k===n?'step':'false');
+    });
+    prog.style.width=(n/3*100)+'%';
+    nowEl.textContent=AR[n-1];
+    prev.hidden=(n===1); next.hidden=(n===3); sub.hidden=(n!==3);
+    hideErr(); sync();
+  }
+  function validate(step){
+    var d={
+      name:form.name.value.trim(), phone:form.phone.value.trim(), gov:form.gov.value,
+      child:form.child.value.trim(), pay:form.pay.value
+    };
+    if(step===1){
+      if(d.name.length<2) return 'اكتب اسم العميل.';
+      if(!phoneOk(d.phone)) return 'رقم الموبايل مش صحيح — اكتبه ١١ رقم زي 01xxxxxxxxx.';
+      if(!d.gov) return 'اختار المحافظة.';
+    }
+    if(step===2){
+      if(!d.child) return 'اكتب اسم الطفل عشان يطبع على المنتج.';
+      if(!(form.querySelector('input[name=image]:checked')||{}).value) return 'اختار شكل الصورة: رسمة كرتون ولا صورة حقيقية.';
+    }
+    if(step===3){
+      if(!d.pay) return 'اختار طريقة الدفع.';
+    }
+    return '';
+  }
+  next.addEventListener('click',function(){
+    var m=validate(cur); if(m) return showErr(m);
+    setStep(Math.min(3,cur+1));
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  prev.addEventListener('click',function(){
+    setStep(Math.max(1,cur-1));
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  bar.forEach(function(li){
+    li.addEventListener('click',function(){
+      var k=+li.getAttribute('data-s');
+      if(k<cur){ setStep(k); card.scrollIntoView({behavior:'smooth',block:'start'}); }
     });
   });
+  [].slice.call(form.querySelectorAll('input,select,textarea')).forEach(function(el){
+    el.addEventListener('input',sync); el.addEventListener('change',sync);
+  });
+  form.querySelectorAll('.pill input').forEach(function(r){
+    r.addEventListener('change',function(){
+      form.querySelectorAll('.pill').forEach(function(p){p.classList.remove('on');});
+      r.closest('.pill').classList.add('on');
+      sync();
+    });
+  });
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault(); hideErr();
+    for(var i=1;i<=3;i++){ var m=validate(i); if(m){ setStep(i); return showErr(m); } }
+    var d={
+      name:form.name.value.trim(),
+      phone:phoneOk(form.phone.value.trim()),
+      gov:form.gov.value,
+      child:form.child.value.trim(),
+      product:form.product.value,
+      image:(form.querySelector('input[name=image]:checked')||{}).value||'',
+      notes:form.notes.value.trim(),
+      pay:form.pay.value,
+      hp:form.hp.value,
+      page:location.pathname
+    };
+    sub.disabled=true; sub.textContent='بيتبعت...';
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j && j.ok && j.order){
+        form.hidden=true; okBox.hidden=false;
+        var sticky=document.querySelector('.sticky-cta'); if(sticky) sticky.style.display='none';
+        document.body.style.paddingBottom='0';
+        document.getElementById('ordNo').textContent=j.order;
+        var cash=(d.pay==='كاش عند الاستلام');
+        document.getElementById('payLine').innerHTML = cash
+          ? 'إنت اخترت <b>كاش عند الاستلام</b> — بتدفع للمندوب وقت ما يوصلك. ولو حبيت تحوّل بدري، الرقم فوق.'
+          : 'إنت اخترت <b>'+d.pay+'</b> — هنبعتلك المبلغ النهائي على رقمك <b>'+d.phone+'</b> بعد تأكيد السعر والشحن، وبعدها تحوّل على الرقم اللي فوق.';
+        okBox.scrollIntoView({behavior:'smooth',block:'center'});
+      } else {
+        sub.disabled=false; sub.textContent='تأكيد الطلب';
+        showErr('مش عرفنا نسجل الطلب. جرب تاني، أو كلّمنا على واتساب 01006732300.');
+      }
+    }).catch(function(){
+      sub.disabled=false; sub.textContent='تأكيد الطلب';
+      showErr('النت قطع. جرب تاني، أو كلّمنا على واتساب 01006732300.');
+    });
+  });
+  [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var n=btn.getAttribute('data-num')||'01006732300';
+      function done(){ btn.textContent='تم النسخ ✓'; setTimeout(function(){btn.textContent='نسخ';},2000); }
+      function fallback(){
+        var t=document.createElement('textarea'); t.value=n; t.style.position='fixed'; t.style.opacity='0';
+        document.body.appendChild(t); t.select();
+        try{ document.execCommand('copy'); done(); }catch(e){}
+        document.body.removeChild(t);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(n).then(done,fallback); } else { fallback(); }
+    });
+  });
+  var paySel=form.pay;
+  function payHintUpdate(){
+    var hint=document.getElementById('payHint');
+    if(!hint) return;
+    if(paySel.value==='كاش عند الاستلام'){ hint.innerHTML='بتدفع للمندوب وقت الاستلام، من غير أي تحويل.'; }
+    else if(paySel.value==='فودافون كاش'){ hint.innerHTML='التحويل على فودافون كاش <b>01006732300</b> بعد ما نأكدلك المبلغ النهائي.'; }
+    else if(paySel.value==='إنستاباي'){ hint.innerHTML='التحويل على إنستاباي بنفس الرقم <b>01006732300</b> بعد ما نأكدلك المبلغ النهائي.'; }
+    else { hint.innerHTML=''; }
+  }
+  paySel.addEventListener('change',payHintUpdate);
+  payHintUpdate();
+  sync();
 })();
 </script>
 
+
+  <section class="section section--tight">
+    <div class="container">
+      <h2>إيه اللي جواه</h2>
+      <ul class="bullets"><li>صورة الطفل مطبوعة على الفلاسك.</li><li>الاسم مطبوع مع الصورة.</li><li>غطا بفتحة شرب سهلة على الطفل.</li></ul>
+      <h2 style="margin-top:36px">شكل الصورة</h2>
+      <div class="options">
+        <div class="option"><h3>رسمة كرتون</h3><p>بنحوّل صورة الطفل لرسمة بنفس ستايل الحكاية.</p></div>
+        <div class="option"><h3>صورة حقيقية</h3><p>بنستخدم صورة الطفل زي ما هي، من غير تحويل.</p></div>
+      </div>
+      <p class="muted" style="margin-top:14px">في الحالتين الاسم مطبوع على المنتج، والاختيار بيتم في خطوة «الطفل والتخصيص» جوه الطلب.</p>
+    </div>
+  </section>
+
+  
+  
+
+  <section class="section section--tight" style="background:var(--sand);border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="center"><h2>إزاي تطلب؟</h2></div>
+      <div class="steps">
+        <div class="step"><div class="step__n">١</div><h3>بياناتك</h3><p>الاسم والموبايل والمحافظة.</p></div>
+        <div class="step"><div class="step__n">٢</div><h3>الطفل والتخصيص</h3><p>اسم الطفل على المنتج، وشكل الصورة.</p></div>
+        <div class="step"><div class="step__n">٣</div><h3>الدفع والتأكيد</h3><p>طريقة الدفع، وملخص الطلب، وبعدها تأكيد.</p></div>
+      </div>
+      <div style="margin-top:26px"><div class="trust"><div class="trust__item"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3l7 3v6c0 4.4-3 8-7 9-4-1-7-4.6-7-9V6l7-3z'/><path d='M9 12l2 2 4-4'/></svg><div><strong>مفيش دفع على الموقع</strong><span>بتدفع كاش عند الاستلام، أو تحويل بعد تأكيد السعر والشحن.</span></div></div><div class="trust__item"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 20h9'/><path d='M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z'/></svg><div><strong>تشوف التصميم الأول</strong><span>بنبعت لك الشكل قبل الطباعة، وتطلب أي تعديل.</span></div></div><div class="trust__item"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6L9 17l-5-5'/></svg><div><strong>الاسم والصورة</strong><span>كل منتج مطبوع عليه اسم الطفل وصورته.</span></div></div><div class="trust__item"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 7h11v8H3z'/><path d='M14 10h4l3 3v2h-7z'/><circle cx='7' cy='18' r='1.6'/><circle cx='17' cy='18' r='1.6'/></svg><div><strong>الشحن بيتفق عليه</strong><span>التوصيل ومدته بيتحددوا معاك قبل تأكيد الطلب.</span></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container"><h2>منتجات تانية</h2><div class="grid-products" style="margin-top:22px"><a class="card" href="book.html"><div class="card__body"><h3>كتاب تلوين مطبوع</h3><p>صفحات تلوين من حكايات سوبر جوجو، والاسم على الغلاف والصورة في الكتاب.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="puzzle.html"><div class="card__body"><h3>بازل مطبوع</h3><p>بازل بصورة طفلك واسمه، وقطعه كبيرة على إيد الطفل.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="mug.html"><div class="card__body"><h3>ماج مطبوع</h3><p>ماج أبيض بصورة طفلك واسمه، يشرب فيه كل يوم.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="jojo.html"><div class="card__body"><h3>قصة جوجو في التلوين</h3><p>غلاف ملوّن + ١٢ صفحة تلوين، كل صفحة مشهد وجملة بالفصحى.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a><a class="card" href="story.html"><div class="card__body"><h3>قصة جوجو – نسخة ملونة للقراءة</h3><p>قصة ملوّنة الطفل يقراها، كل صفحة مشهد وجملة بالفصحى.</p><div class="card__foot"><span class="price">السعر: يُعلن قريبًا</span><span class="card__link">التفاصيل ←</span></div></div></a></div></div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container center"><a class="btn btn--lg btn--accent" href="#order">اطلب فلاسك مطبوع</a></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="brand brand--footer"><svg viewBox='0 0 32 44' aria-hidden='true'><path d='M16 1c8.3 0 14 6 14 14 0 8.6-8.6 16.3-11.6 19h-4.8C10.6 31.3 2 23.6 2 15 2 7 7.7 1 16 1z' fill='#2E6F63'/><ellipse cx='11' cy='12' rx='2.6' ry='3.6' fill='#fff' opacity='.7'/><path d='M16 34c0 4 3 5 3 8' fill='none' stroke='#1B2430' stroke-width='1.4' stroke-linecap='round'/></svg><span>عالم الأطفال</span></div>
+        <p style="font-size:14px;max-width:38ch">منتجات مطبوعة مخصصة للأطفال: الاسم والصورة على كل منتج، والحكاية بتحكي عن طفلك.</p>
+      </div>
+      <div>
+        <h4>المنتجات</h4>
+        <ul><li><a href="book.html">كتاب تلوين مطبوع</a></li><li><a href="puzzle.html">بازل مطبوع</a></li><li><a href="mug.html">ماج مطبوع</a></li><li><a href="bottle.html">فلاسك مطبوع</a></li><li><a href="jojo.html">قصة جوجو في التلوين</a></li><li><a href="story.html">قصة جوجو – نسخة ملونة للقراءة</a></li></ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1." rel="noopener">("<svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor' aria-hidden='true' style='vertical-align:-2px'><path d='M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.6-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.7 2.5.3 1.2 1.1 2.4 2.4 3.6 1.7 1.6 3.4 2.2 4.6 2.2.9 0 1.6-.4 2-1 .2-.2.3-.5.2-.7l-.2-.6z'/></svg>",) واتساب: 01006732300</a></li>
+          <li><a href="https://t.me/alam_alatfal_bot" target="_blank" rel="noopener">("<svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor' aria-hidden='true' style='vertical-align:-2px'><path d='M21.9 4.3l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.4 12.5 3 11.1c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.6.2 1.5 1.2z'/></svg>",) تليجرام: @alam_alatfal_bot</a></li>
+          <li><a href="stories.html">حكاياتنا</a></li>
+          <li><a href="index.html#faq">أسئلة شائعة</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© عالم الأطفال</span>
+      <span>الطلب بيتم من الموقع في ٣ خطوات، والسعر والشحن بيتأكدوا معاك قبل الطباعة.</span>
+    </div>
+  </div>
+</footer>
+<div class="sticky-cta"><a class="btn btn--accent" href="#order">اطلب دلوقتي</a></div>
 </body>
 </html>
