@@ -425,7 +425,18 @@ p{margin:0}
       document.getElementById('cartSum').textContent=c.reduce(function(a,b){return a+(b.qty||1);},0);
     }
     var asum=document.getElementById('asideSum');
-    if(asum){ asum.innerHTML = c.length ? c.map(function(it){ return '<li><span>'+esc(it.product)+' × '+(it.qty||1)+'</span><b>'+esc(it.child)+'</b></li>'; }).join('') : '<li><span>مفيش بنود</span><b>—</b></li>'; }
+    var ord=window.__orderedItems;
+    if(asum){
+      if(c.length){
+        asum.innerHTML=c.map(function(it){ return '<li><span>'+esc(it.product)+' × '+(it.qty||1)+'</span><b>'+esc(it.child)+'</b></li>'; }).join('');
+      } else if(ord && ord.length){
+        asum.innerHTML=ord.map(function(it){ return '<li><span>'+esc(it.product)+' × '+(it.qty||1)+'</span><b>'+esc(it.child)+'</b></li>'; }).join('');
+        var h=document.querySelector('.ord__summary h3'); if(h) h.textContent='ملخص الطلب اللي اتأكد ✓';
+        document.getElementById('cartSum').textContent=ord.reduce(function(a,b){ return a+(b.qty||1); },0);
+      } else {
+        asum.innerHTML='<li><span>مفيش بنود</span><b>—</b></li>';
+      }
+    }
   }
   document.addEventListener('cart:change',renderCart);
   list.addEventListener('click',function(ev){
@@ -508,6 +519,7 @@ p{margin:0}
         document.getElementById('payLine').innerHTML = cash
           ? 'إنت اخترت <b>كاش عند الاستلام</b> — بتدفع للمندوب وقت ما يوصلك.'
           : 'إنت اخترت <b>'+d.pay+'</b> — هنبعتلك المبلغ النهائي على رقمك <b>'+d.phone+'</b> بعد تأكيد السعر والشحن، وبعدها تحوّل على الرقم اللي فوق.';
+        window.__orderedItems=items;
         window.AACart.clear();
         var st=document.querySelector('.sticky-cta'); if(st) st.style.display='none';
         document.body.style.paddingBottom='0';
