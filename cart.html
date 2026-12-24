@@ -243,7 +243,7 @@ body.has-float{padding-bottom:96px}
  .floatbuy:hover{transform:translateY(-1px)}
 }
 /* receipt upload */
-.rc__box{margin-top:14px}
+.rc__box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0 6px}
 .rc__prev{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:280px;background:#fff}
 .rc__prev img{display:block;width:100%;height:auto}
 .rc__row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -251,6 +251,10 @@ body.has-float{padding-bottom:96px}
 .rc__msg.ok{color:#245C51}
 .rc__msg.err{color:#9E2F22}
 .rc__note{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-top:10px}
+.rc__opt{display:inline-block;font-size:11px;font-weight:800;color:#245C51;background:#E4F1ED;border-radius:999px;padding:3px 9px;margin-inline-start:8px;vertical-align:middle}
+.paynum__t{font-size:13px;color:var(--ink-2);margin:2px 0 6px}
+.rc__box .rc__row{margin-top:10px}
+.rc__auto{font-size:12.5px;color:#245C51;background:#EAF4F1;border:1px solid #CFE5DE;border-radius:10px;padding:8px 12px;margin-top:10px;line-height:1.7}
 /* ---------- cart ---------- */
 .cartlink{position:relative;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
 .cartlink:hover{background:var(--sand)}
@@ -356,6 +360,24 @@ body.has-float{padding-bottom:96px}
               </div>
               <div class="wstep" data-step="3">
                 <h3 class="wiz__ttl">التأكيد</h3>
+                <div id="payNums">
+                  <p class="paynum__t">حوّل على الرقم ده قبل ما تأكد الطلب:</p>
+                  <div class="payrow"><span>إنستاباي</span><b>01006732300</b><button type="button" class="copy" data-num="01006732300">نسخ</button></div>
+                  <div class="payrow"><span>فودافون كاش</span><b>01006732300</b><button type="button" class="copy" data-num="01006732300">نسخ</button></div>
+                </div>
+                <div class="rc__box" id="receiptBox" hidden>
+                  <h4>صورة التحويل <span class="rc__opt">اختياري</span></h4>
+                  <p>لو حوّلت، ارفع صورة التحويل هنا — اختياري، بس بيسرّع التنفيذ لأننا بنبدأ على طول. الصورة بتوصل لمستر مصطفى بس، ومحدش بيشوفها غير فريق الطباعة، وبتتحذف بعد تسليم الطلب.</p>
+                  <input type="file" id="rcFile" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
+                  <div class="rc__row">
+                    <button type="button" class="btn btn--ghost" id="rcPick">اختار صورة التحويل</button>
+                    <button type="button" class="btn btn--accent" id="rcSend" hidden>ارفع الصورة</button>
+                  </div>
+                  <div class="rc__prev" id="rcPrev" hidden><img id="rcImg" alt="معاينة صورة التحويل"></div>
+                  <p class="rc__msg" id="rcMsg"></p>
+                  <a class="btn btn--ghost" id="rcWa" href="https://wa.me/201006732300" target="_blank" rel="noopener" style="margin-top:6px" hidden>ابعت صورة التحويل على واتساب</a>
+                  <p class="rc__note" id="rcNote" hidden>الرفع مش إجباري — تقدر تبعت الصورة على واتساب ورقم الطلب جاهز في الرسالة.</p>
+                </div>
                 <div class="review">
                   <h4>مراجعة الطلب</h4>
                   <dl>
@@ -384,7 +406,7 @@ body.has-float{padding-bottom:96px}
             <h3>تم استلام طلبك</h3>
             <p class="muted" style="font-size:13.5px">احتفظ برقم الطلب ده</p>
             <p class="ok__no" id="ordNo"></p>
-            <div class="ok__box">
+            <div class="ok__box" id="payBox">
               <h4>الدفع</h4>
               <p style="margin-bottom:8px">حوّل على الرقم ده:</p>
               <div class="payrow"><span>إنستاباي</span><b>01006732300</b><button type="button" class="copy" data-num="01006732300">نسخ</button></div>
@@ -399,19 +421,6 @@ body.has-float{padding-bottom:96px}
                 <li>بعد التأكيد بنطلب صور الأطفال لو عايز كرتون أو صورة حقيقية.</li>
                 <li>نبعتلك التصميم قبل الطباعة، وبعد موافقتك نطبع ونشحن.</li>
               </ol>
-            </div>
-            <div class="ok__box rc__box" id="receiptBox">
-              <h4>صورة التحويل (اختياري)</h4>
-              <p>لو حوّلت، ارفع صورة التحويل هنا عشان نبدأ التنفيذ. الصورة بتوصل لمستر مصطفى بس، ومحدش بيشوفها غير فريق الطباعة، وبتتحذف بعد تسليم الطلب.</p>
-              <input type="file" id="rcFile" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
-              <div class="rc__row">
-                <button type="button" class="btn btn--ghost" id="rcPick">اختار صورة التحويل</button>
-                <button type="button" class="btn btn--accent" id="rcSend" hidden>ارفع الصورة</button>
-              </div>
-              <div class="rc__prev" id="rcPrev" hidden><img id="rcImg" alt="معاينة صورة التحويل"></div>
-              <p class="rc__msg" id="rcMsg"></p>
-              <a class="btn btn--ghost" id="rcWa" href="https://wa.me/201006732300" target="_blank" rel="noopener" style="margin-top:6px">ابعت صورة التحويل على واتساب</a>
-              <p class="rc__note">الرفع مش إجباري — تقدر تبعت الصورة على واتساب ورقم الطلب جاهز في الرسالة.</p>
             </div>
             <p style="margin-top:16px"><a class="btn btn--ghost" href="index.html#products">رجوع للمنتجات</a></p>
           </div>
@@ -517,6 +526,7 @@ body.has-float{padding-bottom:96px}
     prog.style.width=(n/3*100)+'%'; nowEl.textContent=AR[n-1];
     prev.hidden=(n===1); next.hidden=(n===3); sub.hidden=(n!==3);
     err.hidden=true; syncReview();
+    if(n===3 && typeof rcShowPay==='function') rcShowPay();
   }
   function validate(step){
     if(step===1){
@@ -554,6 +564,15 @@ body.has-float{padding-bottom:96px}
         document.getElementById('ordNo').textContent=j.order;
         rcOrder=j.order; rcWaLink();
         var cash=(d.pay==='كاش عند الاستلام');
+        if(!cash && rcBox){
+          var pb=document.getElementById('payBox');
+          if(pb && pb.parentNode) pb.parentNode.insertBefore(rcBox, pb.nextSibling);
+          rcBox.hidden=false; rcBox.classList.add('ok__box');
+          if(rcWa) rcWa.hidden=false;
+          if(rcNote) rcNote.hidden=false;
+          if(rcData){ rcUpload(); }
+          else { rcSay('مش رفعت صورة التحويل — تقدر ترفعها دلوقتي، أو تبعتها على واتساب.',''); }
+        }
         document.getElementById('payLine').innerHTML = cash
           ? 'إنت اخترت <b>كاش عند الاستلام</b> — بتدفع للمندوب وقت ما يوصلك.'
           : 'إنت اخترت <b>'+d.pay+'</b> — هنبعتلك المبلغ النهائي على رقمك <b>'+d.phone+'</b> بعد تأكيد السعر والشحن، وبعدها تحوّل على الرقم اللي فوق.';
@@ -583,15 +602,50 @@ body.has-float{padding-bottom:96px}
   });
   /* ---- receipt upload ---- */
   var rcOrder='';
+  var rcBox=document.getElementById('receiptBox'), rcNote=document.getElementById('rcNote'),
+      rcNums=document.getElementById('payNums');
   var rcFile=document.getElementById('rcFile'), rcPick=document.getElementById('rcPick'),
       rcSend=document.getElementById('rcSend'), rcPrev=document.getElementById('rcPrev'),
       rcImg=document.getElementById('rcImg'), rcMsg=document.getElementById('rcMsg'),
       rcWa=document.getElementById('rcWa');
   var rcData='', rcMime='';
-  function rcSay(t,kind){ rcMsg.className='rc__msg'+(kind?' '+kind:''); rcMsg.textContent=t; }
+  function rcSay(t,kind){ if(!rcMsg) return; rcMsg.className='rc__msg'+(kind?' '+kind:''); rcMsg.textContent=t; }
   function rcWaLink(){
-    if(!rcOrder) return;
+    if(!rcOrder||!rcWa) return;
     rcWa.href='https://wa.me/201006732300?text='+encodeURIComponent('مرحبًا، دي صورة التحويل لطلب رقم '+rcOrder);
+  }
+  function rcShowPay(){
+    if(rcOrder) return;
+    var pay=(form.pay&&form.pay.value)||'';
+    var show=!!pay && pay!=='كاش عند الاستلام';
+    if(rcNums) rcNums.hidden=!show;
+    if(rcBox) rcBox.hidden=!show;
+    if(!show) rcSay('');
+  }
+  function rcUpload(){
+    if(!rcData){ rcSay('اختار صورة الأول.','err'); return; }
+    rcSend.disabled=true; rcSend.textContent='بيترفع...'; rcSay('بنرفع صورة التحويل...');
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({receipt:{order:rcOrder,mime:rcMime,data:rcData}})})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      rcSend.disabled=false; rcSend.textContent='ارفع الصورة';
+      if(j && j.ok){
+        window.__receiptUrl=j.url||'';
+        rcSay('وصلت الصورة ✓ هنراجعها ونبدأ التنفيذ.','ok');
+        rcSend.hidden=true; rcPick.hidden=true; rcPrev.hidden=true;
+      } else {
+        var m={bad_order:'مش عارفين نربط الصورة بالطلب.',no_data:'مفيش صورة مرفوعة.',bad_type:'نوع الملف مش مدعوم.',
+               bad_base64:'الصورة مش مقروءة.',too_big:'الصورة أكبر من الحد.',not_an_image:'الملف مش صورة.',
+               order_not_found:'مش لاقيين الطلب ده.',drive_failed:'مش عارفين نحفظ الصورة دلوقتي.'};
+        rcSay((m[(j&&j.error)||'']||'مش عارفين نرفع الصورة دلوقتي.')+' جرّب تاني أو ابعتها على واتساب.','err');
+        rcSend.hidden=false; rcPick.hidden=false; rcPrev.hidden=false;
+      }
+    }).catch(function(){
+      rcSend.disabled=false; rcSend.textContent='ارفع الصورة';
+      rcSay('النت قطع. جرّب تاني أو ابعتها على واتساب.','err');
+      rcSend.hidden=false;
+    });
   }
   if(rcPick){
     rcPick.addEventListener('click',function(){ rcFile.click(); });
@@ -608,36 +662,17 @@ body.has-float{padding-bottom:96px}
         cv.getContext('2d').drawImage(img,0,0,w,h);
         var durl=cv.toDataURL('image/jpeg',0.8);
         rcData=durl.split(',')[1]; rcMime='image/jpeg';
-        rcImg.src=durl; rcPrev.hidden=false; rcSend.hidden=false;
-        rcSay('الصورة جاهزة للرفع.','');
+        rcImg.src=durl; rcPrev.hidden=false; rcSend.hidden=!rcOrder;
+        rcSay(rcOrder?'الصورة جاهزة للرفع.':'الصورة جاهزة — هترفع أوتوماتيك أول ما يتأكد الطلب.','ok');
         URL.revokeObjectURL(url);
       };
       img.onerror=function(){ rcSay('مش عارفين نقرا الصورة. جرب صورة تانية.','err'); URL.revokeObjectURL(url); };
       img.src=url;
     });
-    rcSend.addEventListener('click',function(){
-      if(!rcData){ rcSay('اختار صورة الأول.','err'); return; }
-      rcSend.disabled=true; rcSend.textContent='بيترفع...'; rcSay('بنرفع الصورة...');
-      fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body:JSON.stringify({receipt:{order:rcOrder,mime:rcMime,data:rcData}})})
-      .then(function(r){return r.json();})
-      .then(function(j){
-        rcSend.disabled=false; rcSend.textContent='ارفع الصورة';
-        if(j && j.ok){
-          rcSay('وصلت الصورة ✓ هنراجعها ونبدأ التنفيذ.','ok');
-          rcSend.hidden=true; rcPick.hidden=true; rcPrev.hidden=true;
-        } else {
-          var m={bad_order:'مش عارفين نربط الصورة بالطلب.',no_data:'مفيش صورة مرفوعة.',bad_type:'نوع الملف مش مدعوم.',
-                 bad_base64:'الصورة مش مقروءة.',too_big:'الصورة أكبر من الحد.',not_an_image:'الملف مش صورة.',
-                 order_not_found:'مش لاقيين الطلب ده.',drive_failed:'مش عارفين نحفظ الصورة دلوقتي.'};
-          rcSay((m[(j&&j.error)||'']||'مش عارفين نرفع الصورة دلوقتي.')+' جرّب تاني أو ابعتها على واتساب.','err');
-        }
-      }).catch(function(){
-        rcSend.disabled=false; rcSend.textContent='ارفع الصورة';
-        rcSay('النت قطع. جرّب تاني أو ابعتها على واتساب.','err');
-      });
-    });
+    rcSend.addEventListener('click',function(){ rcUpload(); });
   }
+  if(form.pay){ form.pay.addEventListener('change',rcShowPay); rcShowPay(); }
+
   renderCart(); setStep(1);
 })();
 </script>
