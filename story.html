@@ -140,6 +140,14 @@ p{margin:0}
 .footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
 .footer h4{color:#fff;font-size:15px;margin-bottom:12px}
 .footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.footer .ch{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 12px;text-decoration:none;transition:background .15s,border-color .15s}
+.footer .ch:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.26);text-decoration:none}
+.footer .ch svg{flex:0 0 auto;color:#8FD3C1}
+.footer .ch__t{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.footer .ch__t b{color:#fff;font-size:13.5px;font-weight:800}
+.footer .ch__n{color:#C9C3B8;font-size:12.5px;font-variant-numeric:tabular-nums}
+.footer .ch__n--alt{color:#8F887C;font-size:11.5px}
+.footer ul{gap:10px}
 .footer__privacy{font-size:12.5px;line-height:1.8;color:#C9C3B8;border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding-top:16px;max-width:95ch}
 .footer__bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#A9A296}
 .brand--footer{color:#fff;font-size:18px;margin-bottom:10px}
@@ -491,8 +499,8 @@ body.has-float{padding-bottom:96px}
       <div>
         <h4>تواصل</h4>
         <ul>
-          <li><a href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1." rel="noopener">("<svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor' aria-hidden='true' style='vertical-align:-2px'><path d='M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.6-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.7 2.5.3 1.2 1.1 2.4 2.4 3.6 1.7 1.6 3.4 2.2 4.6 2.2.9 0 1.6-.4 2-1 .2-.2.3-.5.2-.7l-.2-.6z'/></svg>",) واتساب: 01006732300</a></li>
-          <li><a href="https://t.me/alam_alatfal_bot" target="_blank" rel="noopener">("<svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor' aria-hidden='true' style='vertical-align:-2px'><path d='M21.9 4.3l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.4 12.5 3 11.1c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.6.2 1.5 1.2z'/></svg>",) تليجرام: @alam_alatfal_bot</a></li>
+          <li><a class="ch" href="https://wa.me/201006732300?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%A7%D8%B3%D9%85+%D8%A7%D9%84%D8%B7%D9%81%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1." rel="noopener"><svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor' aria-hidden='true' style='vertical-align:-2px'><path d='M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.6-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.7 2.5.3 1.2 1.1 2.4 2.4 3.6 1.7 1.6 3.4 2.2 4.6 2.2.9 0 1.6-.4 2-1 .2-.2.3-.5.2-.7l-.2-.6z'/></svg><span class="ch__t"><b>واتساب</b><span class="ch__n" dir="ltr">+20 100 673 2300</span><span class="ch__n ch__n--alt" dir="ltr">01006732300</span></span></a></li>
+          <li><a class="ch" href="https://t.me/alam_alatfal_bot" target="_blank" rel="noopener"><svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor' aria-hidden='true' style='vertical-align:-2px'><path d='M21.9 4.3l-3 14.2c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.4 12.5 3 11.1c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.6.2 1.5 1.2z'/></svg><span class="ch__t"><b>تليجرام</b><span class="ch__n" dir="ltr">@alam_alatfal_bot</span></span></a></li>
           <li><a href="track.html">متابعة الطلب</a></li>
           <li><a href="stories.html">حكاياتنا</a></li>
           <li><a href="index.html#faq">أسئلة شائعة</a></li>
