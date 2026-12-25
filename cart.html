@@ -398,6 +398,8 @@ body.has-float{padding-bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <div class="topbar"><div class="container"><span>منتجات مخصصة باسم طفلك وصورته</span><span><strong>الطلب من الموقع في ٣ خطوات</strong> — كاش عند الاستلام أو تحويل</span></div></div>
@@ -554,6 +556,53 @@ body.has-float{padding-bottom:96px}
   </section>
 </main>
 <script>
+(function(){
+  var KEY='aa_cart_v1';
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function write(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} render(); }
+  function count(c){ return (c||read()).reduce(function(s,i){ return s+(i.qty||1); },0); }
+  var NOFLOAT=/track\.html/.test(location.pathname);
+  function floatBar(n){
+    if(NOFLOAT){ document.body.classList.remove('has-float'); var old=document.getElementById('floatBuy'); if(old) old.remove(); return; }
+    var fb=document.getElementById('floatBuy');
+    if(!fb){
+      fb=document.createElement('a');
+      fb.id='floatBuy'; fb.className='floatbuy'; fb.href='cart.html';
+      fb.innerHTML='<span class="fb__count">0</span><span>إتمام الشراء</span>';
+      document.body.appendChild(fb);
+    }
+    fb.querySelector('.fb__count').textContent=n;
+    fb.hidden=(n===0);
+    document.body.classList.toggle('has-float', n>0);
+  }
+  function render(){
+    var c=read(), n=count(c);
+    [].slice.call(document.querySelectorAll('[data-cart-count]')).forEach(function(el){ el.textContent=n; el.hidden=(n===0); });
+    floatBar(n);
+    document.dispatchEvent(new CustomEvent('cart:change',{detail:c}));
+  }
+  function toast(msg){
+    var t=document.getElementById('toast');
+    if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; t.innerHTML='<span></span>'; document.body.appendChild(t); }
+    t.firstChild.textContent=msg; t.classList.add('on');
+    clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('on'); },2200);
+  }
+  window.AACart={
+    read:read, render:render, count:count, toast:toast,
+    add:function(item){
+      var c=read();
+      var i=-1;
+      for(var k=0;k<c.length;k++){ if(c[k].slug===item.slug && c[k].child===item.child && c[k].image===item.image){ i=k; break; } }
+      if(i>-1){ c[i].qty=Math.min(20,(c[i].qty||1)+(item.qty||1)); } else { c.push(item); }
+      write(c);
+    },
+    setQty:function(idx,q){ var c=read(); c[idx].qty=Math.max(1,Math.min(20,q)); write(c); },
+    remove:function(idx){ var c=read(); c.splice(idx,1); write(c); },
+    clear:function(){ write([]); }
+  };
+  if(document.readyState!=='loading'){ render(); } else { document.addEventListener('DOMContentLoaded',render); }
+})();
+</script><script>
 (function(){
   var form=document.getElementById('orderForm'); if(!form) return;
   var list=document.getElementById('cartList'), wrap=document.getElementById('cartWrap'), cw=document.getElementById('checkoutWrap');
@@ -832,54 +881,7 @@ body.has-float{padding-bottom:96px}
 </footer>
 <div class="sticky-cta"><a class="btn btn--ghost" href="cart.html" style="flex:0 0 auto;padding:14px 16px">السلة <span class="cartbadge" data-cart-count hidden style="position:static;margin-inline-start:6px">0</span></a><a class="btn btn--accent" href="index.html#products">كمّل تسوّق</a></div>
 
-<script>
-(function(){
-  var KEY='aa_cart_v1';
-  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
-  function write(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} render(); }
-  function count(c){ return (c||read()).reduce(function(s,i){ return s+(i.qty||1); },0); }
-  var NOFLOAT=/track\.html/.test(location.pathname);
-  function floatBar(n){
-    if(NOFLOAT){ document.body.classList.remove('has-float'); var old=document.getElementById('floatBuy'); if(old) old.remove(); return; }
-    var fb=document.getElementById('floatBuy');
-    if(!fb){
-      fb=document.createElement('a');
-      fb.id='floatBuy'; fb.className='floatbuy'; fb.href='cart.html';
-      fb.innerHTML='<span class="fb__count">0</span><span>إتمام الشراء</span>';
-      document.body.appendChild(fb);
-    }
-    fb.querySelector('.fb__count').textContent=n;
-    fb.hidden=(n===0);
-    document.body.classList.toggle('has-float', n>0);
-  }
-  function render(){
-    var c=read(), n=count(c);
-    [].slice.call(document.querySelectorAll('[data-cart-count]')).forEach(function(el){ el.textContent=n; el.hidden=(n===0); });
-    floatBar(n);
-    document.dispatchEvent(new CustomEvent('cart:change',{detail:c}));
-  }
-  function toast(msg){
-    var t=document.getElementById('toast');
-    if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; t.innerHTML='<span></span>'; document.body.appendChild(t); }
-    t.firstChild.textContent=msg; t.classList.add('on');
-    clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove('on'); },2200);
-  }
-  window.AACart={
-    read:read, render:render, count:count, toast:toast,
-    add:function(item){
-      var c=read();
-      var i=-1;
-      for(var k=0;k<c.length;k++){ if(c[k].slug===item.slug && c[k].child===item.child && c[k].image===item.image){ i=k; break; } }
-      if(i>-1){ c[i].qty=Math.min(20,(c[i].qty||1)+(item.qty||1)); } else { c.push(item); }
-      write(c);
-    },
-    setQty:function(idx,q){ var c=read(); c[idx].qty=Math.max(1,Math.min(20,q)); write(c); },
-    remove:function(idx){ var c=read(); c.splice(idx,1); write(c); },
-    clear:function(){ write([]); }
-  };
-  if(document.readyState!=='loading'){ render(); } else { document.addEventListener('DOMContentLoaded',render); }
-})();
-</script>
+
 <script>
 (function(){
   var box=document.getElementById('search'), inp=document.getElementById('searchIn'),
